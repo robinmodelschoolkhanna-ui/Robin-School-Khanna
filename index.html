@@ -1,149 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Robin Model High School Khanna | Admissions Open 2027-28</title>
-<meta name="description" content="Robin Model High School Khanna - Best School in Khanna. Estd 1972. PSEB Mohali. Pre Nursery to 10th.">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b2a5b">
-<link rel="apple-touch-icon" href="logo.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f4f6fb;color:#222}
-header{background:#0b2a5b;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:99}
-header img{width:58px;height:58px;border-radius:50%;background:#fff;padding:2px;object-fit:cover}
-nav{margin-left:auto;display:flex;gap:12px} nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;cursor:pointer}
-@media(max-width:700px){nav{display:none}}
-.btn{background:#ffc107;color:#0b2a5b;padding:12px 24px;border-radius:30px;font-weight:800;text-decoration:none;display:inline-block;border:none;cursor:pointer;margin:4px}
-.social{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.social a{padding:9px 16px;border-radius:30px;font-weight:700;text-decoration:none;color:#fff;font-size:13px}
-.fb{background:#1877F2}.insta{background:#E1306C}.yt{background:#FF0000}
-.offer{background:#d60000;color:#fff;text-align:center;padding:14px;font-size:18px;font-weight:800}
-.section{max-width:1000px;margin:30px auto;padding:0 16px}
-.section h2{color:#0b2a5b;border-left:6px solid #ffc107;padding-left:10px;margin-bottom:14px}
-.box{background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
-input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-label{font-weight:700;font-size:14px}
-.noticeBox{background:#fff3cd;border:2px solid #ffc107;padding:16px;border-radius:12px;font-weight:600;line-height:1.6}
-.feeBox{background:#e7f6ff;border:2px solid #0b5ed7;padding:16px;border-radius:12px;line-height:1.6}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gallery img{width:100%;height:150px;object-fit:cover;border-radius:12px}
-.fac{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:700px){.fac,.gallery{grid-template-columns:1fr 1fr}}
-footer{background:#0b2a5b;color:#fff;text-align:center;padding:24px}
-.passBox{background:#fff0f0;border:2px solid #dc3545;padding:16px;border-radius:12px;margin-top:18px}
-.small{font-size:13px;color:#555}
-.redBox{background:#dc3545;color:#fff;padding:12px;border-radius:12px;margin-bottom:12px;font-weight:800}
-.logoutBtn{float:right;background:#dc3545;color:#fff;border:none;padding:8px 16px;border-radius:20px;font-weight:700;cursor:pointer}
-</style>
-</head>
-<body>
-<header>
-<img src="logo.png" onerror="this.style.display='none'">
-<div><b style="font-size:20px;line-height:1.1">ROBIN MODEL HIGH SCHOOL<br><span style="color:#ffc107;font-size:15px">KHANNA</span></b><br><small>EDUCATION IS LIGHT • ESTD. 1972 • PSEB Mohali Affiliated</small></div>
-<nav><a onclick="showHome()">Home</a><a onclick="showPage('principal')">Principal</a><a onclick="showPage('teacher')">Teacher</a><a onclick="showPage('student')">Student</a><a onclick="showPage('accountant')">Accountant</a><a onclick="showPage('admin')">Admin</a><a onclick="showPage('job')">Job</a></nav>
-</header>
-<div class="offer">🎉 No Admission Fee for the First 51 Students! • Session 2027-28 • <a onclick="showPage('admission')" style="background:#fff;color:#d60000;padding:5px 14px;border-radius:20px;text-decoration:none;cursor:pointer">Apply Now →</a></div>
-<div style="background:#198754;color:#fff;text-align:center;padding:12px;font-weight:800">🚭 Tobacco-Free School — The sale and consumption of any intoxicating substances such as tobacco, cigarettes, gutkha etc. are strictly prohibited within a 500-meter radius of this school. Anyone found violating this may face punishment, a fine, or both.</div>
-<div id="home" style="position:relative">
-<img src="school.jpg" style="width:100%;max-height:520px;object-fit:cover;display:block">
-<div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(11,42,91,.96));color:#fff;padding:28px 16px 18px;text-align:center">
-<h1 style="font-size:32px;line-height:1.2">Robin Model High School, Khanna</h1>
-<p style="margin:8px 0">Affiliated to Punjab School Education Board, Mohali | Pre Nursery to 10th</p>
-<span style="background:#ffc107;color:#0b2a5b;display:inline-block;padding:8px 20px;border-radius:30px;font-weight:800">ADMISSIONS OPEN - SESSION 2027-28</span><br><br>
-<button class="btn" onclick="showPage('admission')">📝 Apply For Admission</button>
-<button class="btn" onclick="installApp()" style="background:#fff;color:#0b2a5b">📲 Install App</button><br>
-<button class="btn" onclick="showPage('principal')" style="background:#dc3545;color:#fff">👨‍💼 Principal Login</button>
-<button class="btn" onclick="showPage('teacher')" style="background:#fff;color:#0b2a5b">👩‍🏫 Teacher Login</button>
-<button class="btn" onclick="showPage('student')" style="background:#198754;color:#fff">🎓 Student Login</button>
-<button class="btn" onclick="showPage('accountant')" style="background:#6f42c1;color:#fff">🧾 Accountant Login</button>
-<button class="btn" onclick="showPage('admin')" style="background:#0b2a5b;color:#fff">🔐 Admin Login</button>
-<button class="btn" onclick="showPage('job')" style="background:#fd7e14;color:#fff">💼 Job Application</button>
-<button class="btn" onclick="showHome()" style="background:#ffc107;color:#0b2a5b">🏠 Home</button>
-<div class="social">
-<a class="fb" href="https://www.facebook.com/share/1ATy7byNwi/" target="_blank">📘 Facebook 1</a>
-<a class="fb" href="https://www.facebook.com/share/19k8sKWUdr/" target="_blank">📘 Facebook 2</a>
-<a class="insta" href="https://www.instagram.com/robinmodelhighschool" target="_blank">📸 Instagram</a>
-<a class="yt" href="https://youtube.com/@robinmodelhighschoolkhanna-k3v" target="_blank">▶️ YouTube</a>
-</div></div></div>
-<div id="publicArea">
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 10px">
-<div class="box" style="text-align:center;flex:1;min-width:140px"><b style="font-size:24px;color:#0b2a5b">Since 1972</b><br>54 Years of Trust</div>
-<div class="box" style="text-align:center;flex:1;min-width:140px"><b style="font-size:24px;color:#0b2a5b">Pre Nursery</b><br>To 10th Class</div>
-<div class="box" style="text-align:center;flex:1;min-width:140px"><b style="font-size:24px;color:#0b2a5b">PSEB</b><br>Mohali Affiliated</div>
-<div class="box" style="text-align:center;flex:1;min-width:140px"><b style="font-size:24px;color:#0b2a5b">Top 10</b><br>School in Khanna</div>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robin Model High School Khanna</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f4f6fb}header{background:#0b2a5b;color:#fff;padding:14px;text-align:center}h1{font-size:22px}.btn{background:#ffc107;border:none;padding:13px 20px;border-radius:30px;font-weight:800;margin:5px;cursor:pointer;width:90%;max-width:320px}.box{background:#fff;margin:14px;padding:16px;border-radius:12px}input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}.page{display:none}.page.show{display:block}</style></head><body>
+<header><h1>ROBIN MODEL HIGH SCHOOL<br><span style="color:#ffc107">KHANNA</span></h1><small>ESTD. 1972 • PSEB Mohali • Pre Nursery to 10th</small></header>
+<div style="background:#d60000;color:#fff;text-align:center;padding:12px;font-weight:800">🎉 No Admission Fee for First 51 Students! Session 2027-28</div>
+<div style="text-align:center;padding:14px">
+<button class="btn" onclick="go('admission')">📝 Apply For Admission</button><br>
+<button class="btn" onclick="go('job')">💼 Job Application</button><br>
+<button class="btn" onclick="go('principal')">👨‍💼 Principal Login</button><br>
+<button class="btn" onclick="go('teacher')">👩‍🏫 Teacher Login</button><br>
+<button class="btn" onclick="go('student')">🎓 Student Login</button><br>
+<button class="btn" onclick="go('accountant')">🧾 Accountant Login</button><br>
+<button class="btn" onclick="go('admin')">🔐 Admin Login</button><br>
+<button class="btn" onclick="go('home')">🏠 Home</button>
 </div>
-<div class="section"><h2>📢 School Notice Board</h2><div class="noticeBox" id="noticeText">📢 Admissions Open Session 2027-28 - Pre Nursery to 10th. No Admission Fee for First 51 Students. Hurry Up! Seats Limited.</div><h2 style="margin-top:22px">💰 Fee Notice</h2><div class="feeBox" id="feeText">💰 Fee Notice: Fee time te jama karvao. Koi vi jaankari layi school office ch sampark karo.</div></div>
-<div class="section"><h2>Why Parents Choose Us? - Your Child, ❤️ Our Pride</h2><div class="fac">
-<div style="background:#0b5ed7;color:#fff;padding:16px;border-radius:12px;text-align:center;font-weight:700">Smart<br>Pre-Nursery Classes</div>
-<div style="background:#198754;color:#fff;padding:16px;border-radius:12px;text-align:center;font-weight:700">Student Centered<br>Education</div>
-<div style="background:#dc3545;color:#fff;padding:16px;border-radius:12px;text-align:center;font-weight:700">100% Activity<br>Involvement</div>
-<div style="background:#fd7e14;color:#fff;padding:16px;border-radius:12px;text-align:center;font-weight:700">Games<br>Participation</div>
-<div style="background:#6f42c1;color:#fff;padding:16px;border-radius:12px;text-align:center;font-weight:700">Listening Lab &<br>Science Practical Lab</div>
-<div style="background:#0d9488;color:#fff;padding:16px;border-radius:12px;text-align:center;font-weight:700">Free Extra<br>Classes</div></div></div>
-<div class="section"><h2>📝 Admission Poster 2027-28</h2><div class="box" style="text-align:center"><img src="admission-poster.jpg" style="width:100%;max-width:700px;border-radius:12px"><br><br><button class="btn" onclick="showPage('admission')">Apply Now - No Admission Fee (First 51)</button></div></div>
-<div class="section"><h2>🏆 Our Achievement - FAP National Awards 2026</h2><div class="box"><img src="award.jpg" style="width:100%;border-radius:12px"><p style="margin-top:12px;line-height:1.6"><b>Robin Model High School, Khanna</b> nu <b>FAP National Awards 2026</b> ch sanmanit kita gaya. <b>Best School Award | Pride of School Award.</b></p></div></div>
-<div class="section"><h2>📸 Gallery</h2><div class="gallery"><img src="school.jpg"><img src="sports-day.jpg"><img src="award.jpg"><img src="admission-poster.jpg"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600"><img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600"></div></div>
-</div>
-<div class="section" id="principal"><h2>👨‍💼 Principal Login</h2><div class="box">
-<div id="principalLogin"><label>Principal ID</label><input id="pId" placeholder="Enter Principal ID" autocomplete="off"><label>Password</label><input type="password" id="pPass" placeholder="Enter Password" autocomplete="off"><button class="btn" onclick="principalLogin()" style="width:100%;background:#dc3545;color:#fff">Login</button><p class="small">ID te Password school office to milega.</p></div>
-<div id="principalArea" style="display:none"><p><b>Welcome, Principal</b> <button class="logoutBtn" onclick="logoutPrincipal()">Logout</button></p>
-<h3 style="margin-top:14px">📊 Total</h3><div id="pStats" class="feeBox"></div>
-<h3 style="margin-top:14px">👨‍🎓 Students Details</h3><div id="pStudents"></div>
-<h3 style="margin-top:14px">📅 Attendance</h3><div id="pAttendance" class="noticeBox"></div>
-<h3 style="margin-top:14px">📚 Teachers Work - Homework</h3><div id="pHomework" class="noticeBox"></div>
-<h3 style="margin-top:14px">👩‍🏫 Teachers List</h3><div id="pTeachers"></div>
-<h3 style="margin-top:14px">📢 Notice</h3><div id="pNotice" class="noticeBox"></div>
-<h3 style="margin-top:14px">💰 Class-Wise Fee</h3><div id="pFees" class="feeBox"></div>
-</div></div></div>
-<div class="section" id="teacher"><h2>👩‍🏫 Teacher Login</h2><div class="box">
-<div id="teacherLogin"><label>Teacher ID</label><input id="tId" placeholder="Enter Teacher ID" autocomplete="off"><label>Password</label><input type="password" id="tPass" placeholder="Enter Password" autocomplete="off"><button class="btn" onclick="teacherLogin()" style="width:100%">Login</button><p class="small">ID te Password school office to milega.</p></div>
-<div id="teacherArea" style="display:none"><p><b>Welcome, <span id="tName"></span></b> <button class="logoutBtn" onclick="logoutTeacher()">Logout</button></p><br>
-<label>Class</label><select id="attClass"><option>Pre Nursery</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select>
-<label>Date</label><input type="date" id="attDate">
-<label>Present Students</label><textarea id="attText" placeholder="Rahul, Simran..."></textarea>
-<label>Absent Students</label><input id="absText" placeholder="Gurpreet...">
-<button class="btn" onclick="saveAttendance()" style="width:100%;background:#198754;color:#fff">✅ Attendance Save Karo</button><hr style="margin:15px 0">
-<label>Subject</label><select id="hwSubject"><option>Maths</option><option>English</option><option>Punjabi</option><option>Hindi</option><option>Science</option><option>Social Science</option><option>Computer</option><option>All Subjects</option></select>
-<label>Homework</label><textarea id="hwText" placeholder="Aaj da homework..."></textarea>
-<button class="btn" onclick="saveHomework()" style="width:100%">📚 Homework Post Karo</button><p id="tMsg" style="margin-top:10px;font-weight:700"></p>
-<hr style="margin:15px 0"><h3>👨‍🎓 Nava Student Add Karo</h3>
-<label>Student ID</label><input id="t_newSId" placeholder="Enter Student ID"><label>Student Naam</label><input id="t_newSName" placeholder="Bache da Naam">
-<label>Class</label><select id="t_newSClass"><option>Pre Nursery</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select>
-<label>Password</label><input id="t_newSPass" placeholder="Enter Password"><label>Pending Fee</label><input id="t_newSFee" placeholder="500">
-<button class="btn" onclick="teacherAddStudent()" style="width:100%;background:#198754;color:#fff">➕ Student Add Karo</button><p id="tAddMsg" style="margin-top:8px;font-weight:700"></p>
-</div></div></div>
-<div class="section" id="student"><h2>🎓 Student Login</h2><div class="box">
-<div id="studentLogin"><label>Student ID</label><input id="sId" placeholder="Enter Student ID" autocomplete="off"><label>Password</label><input type="password" id="sPass" placeholder="Enter Password" autocomplete="off"><button class="btn" onclick="studentLogin()" style="width:100%;background:#198754;color:#fff">Login</button><p class="small">ID te Password school office to milega.</p></div>
-<div id="studentArea" style="display:none"><p><b>Welcome, <span id="sName"></span></b> - Class <span id="sClass"></span> <button class="logoutBtn" onclick="logoutStudent()">Logout</button></p><br>
-<div style="background:#fff3cd;border:2px solid #ffc107;padding:12px;border-radius:12px;margin-bottom:12px">📢 <span id="studentNoticeText">Loading...</span></div>
-<div id="lowAttNotice" class="redBox" style="display:none">⚠️ LOW ATTENDANCE! Tuhadi attendance 75% to ghat hai.</div>
-<div id="unpaidNotice" class="redBox" style="display:none">🚨 FEE PENDING! Pay Fee Otherwise Your Name Will Be Struck Off Till Last Day Of This Month.</div>
-<h3>📚 Subject Wise Homework</h3><div id="hwList" class="noticeBox">Koi homework nahi.</div>
-<h3 style="margin-top:15px">💰 Fee Details</h3><div class="feeBox">Pending Fee: <b id="sFee">₹0</b><br><span id="payArea"></span></div>
-<h3 style="margin-top:15px">💰 Fee Structure (Class-Wise)</h3><div id="feeStructureBox" class="feeBox">Loading...</div>
-<h3 style="margin-top:15px">📝 My Attendance</h3><div id="attList" class="noticeBox">Attendance nahi mili.</div>
-</div></div></div>
-<div class="section" id="accountant"><h2>🧾 Accountant Login</h2><div class="box">
-<div id="accLogin"><label>Accountant ID</label><input id="accId" placeholder="Enter Accountant ID" autocomplete="off"><label>Password</label><input type="password" id="accPass" placeholder="Enter Password" autocomplete="off"><button class="btn" onclick="accountantLogin()" style="width:100%;background:#6f42c1;color:#fff">Login</button><p class="small">ID te Password school office to milega.</p></div>
-<div id="accArea" style="display:none"><p><b>Welcome, Accountant</b> <button class="logoutBtn" onclick="logoutAccountant()">Logout</button></p><br>
-<label>Student ID</label><input id="accSearchId" placeholder="Enter Student ID"><button class="btn" onclick="searchStudentFee()" style="width:100%">🔍 Student Fee Dekho</button><div id="accStudentInfo" style="margin-top:12px"></div>
-<div id="accUpdateBox" style="display:none;margin-top:12px"><label>Fee Received - Cash</label><input id="accCash" placeholder="0"><label>Fee Received - Online</label><input id="accOnline" placeholder="0"><label>Receipt / UTR</label><input id="accUtr" placeholder="UTR / Receipt"><label>Remarks</label><input id="accRemark" placeholder="April Fee"><button class="btn" onclick="updateStudentFee()" style="width:100%;background:#198754;color:#fff">✅ Fee Update Karo</button><p id="accMsg" style="margin-top:8px;font-weight:700"></p></div>
-<h3 style="margin-top:18px">📋 Aaj di Collection</h3><div id="accTodayBox" class="feeBox">Loading...</div></div></div></div>
-<div class="section" id="admission"><h2>📝 Admission Form - 2027-28</h2><div class="box"><form id="admForm"><label>Student Name</label><input name="name" required placeholder="Bache da Naam"><label>Parent Phone</label><input name="phone" required placeholder="Parent Phone"><label>Class</label><select name="class"><option>Pre Nursery</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select><label>Message</label><textarea name="message" placeholder="Koi hor jaankari"></textarea><button class="btn" type="submit" style="width:100%">Submit Admission Form</button><p id="admMsg" style="margin-top:10px;font-weight:700"></p></form></div></div>
-<div class="section" id="job"><h2>💼 Job Application</h2><div class="box"><form id="jobForm"><label>Your Name</label><input name="name" required placeholder="Apna Naam"><label>Phone</label><input name="phone" required placeholder="Phone"><label>Post</label><select name="post"><option>Teacher</option><option>Helper</option><option>Driver</option><option>Other</option></select><label>Experience</label><textarea name="message" placeholder="Experience / Qualification"></textarea><button class="btn" type="submit" style="width:100%">Submit Job Application</button><p id="jobMsg" style="margin-top:10px;font-weight:700"></p></form></div></div>
-<div class="section" id="admin"><h2>🔐 Admin Panel</h2><div class="box">
-<div id="adminLoginBox"><input type="password" id="adminPass" placeholder="Enter Admin Password" autocomplete="off"><button class="btn" onclick="checkAdmin()">Login</button></div>
-<div id="adminArea" style="display:none;margin-top:16px">
-<p><b>Welcome, Admin</b> <button class="logoutBtn" onclick="logoutAdmin()">Logout</button></p><br>
-<h3>📊 Fee Dashboard</h3>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">
-<div style="background:#0b2a5b;color:#fff;padding:14px;border-radius:12px;text-align:center"><b>Total Fee</b><br><span id="dashTotal" style="font-size:22px">₹0</span></div>
-<div style="background:#198754;color:#fff;padding:14px;border-radius:12px;text-align:center"><b>Received Online</b><br><span id="dashOnline" style="font-size:22px">₹0</span></div>
-<div style="background:#fd7e14;color:#fff;padding:14px;border-radius:12px;text-align:center"><b>Received Cash</b><br><span id="dashCash" style="font-size:22px">₹0</span></div>
-<div style="background:#dc3545;color:#fff;padding:14px;border-radius:12px;text-align:center"><b>Pending Fee</b><br><span id="dashPending" style="font-size:22px">₹0</span></div></div>
-<button class="btn" onclick="loadFeeDashboard()" style="width:100%">🔄 Dashboard Refresh Karo</button>
-<h3 style="margin-top:14px">👨‍🎓 Student-Wise Fee Data</h3><div id="adminFeeList"></div>
-<h3 style="margin-top:18px">✏️ Notice Update Karo</h3><label>School Notice</label><textarea id="editNotice" rows="3"></textarea><label>Fee Notice</label><textarea id="editFee" rows="3"></textarea>
-<h3 style="margin-top:18px">💰 Class-Wise Fee + Discount Amount + Other Charges</h3>
-<label>Class</label><select id="feeClass"><option>Pre Nursery</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</optio
+<div id="home" class="page show"><div class="box"><h2>📢 Notice Board</h2><p>Admissions Open 2027-28 - Pre Nursery to 10th. No Admission Fee for First 51 Students.</p><h2>💰 Fee Notice</h2><p>Fee time te jama karvao. Jaankari layi office ch sampark karo.</p></div></div>
+<div id="admission" class="page"><div class="box"><h2>📝 Admission Form</h2><input placeholder="Bache da Naam"><input placeholder="Parent Phone"><select><option>Pre Nursery</option><option>1st</option><option>5th</option><option>10th</option></select><button class="btn" onclick="alert('✅ Admission Form Submitted!')">Submit Admission Form</button></div></div>
+<div id="job" class="page"><div class="box"><h2>💼 Job Application</h2><input placeholder="Apna Naam"><input placeholder="Phone"><select><option>Teacher</option><option>Helper</option><option>Driver</option></select><textarea placeholder="Experience"></textarea><button class="btn" onclick="alert('✅ Job Application Submitted!')">Submit Job Application</button></div></div>
+<div id="principal" class="page"><div class="box"><h2>👨‍💼 Principal Login</h2><input placeholder="Principal ID"><input type="password" placeholder="Password"><button class="btn" onclick="alert('Principal Login - ID office to milega')">Login</button></div></div>
+<div id="teacher" class="page"><div class="box"><h2>👩‍🏫 Teacher Login</h2><input placeholder="Teacher ID"><input type="password" placeholder="Password"><button class="btn" onclick="alert('Teacher Login - ID office to milega')">Login</button></div></div>
+<div id="student" class="page"><div class="box"><h2>🎓 Student Login</h2><input placeholder="Student ID"><input type="password" placeholder="Password"><button class="btn" onclick="alert('Student Login - ID office to milega')">Login</button></div></div>
+<div id="accountant" class="page"><div class="box"><h2>🧾 Accountant Login</h2><input placeholder="Accountant ID"><input type="password" placeholder="Password"><button class="btn" onclick="alert('Accountant Login')">Login</button></div></div>
+<div id="admin" class="page"><div class="box"><h2>🔐 Admin Login</h2><input type="password" placeholder="Admin Password"><button class="btn" onclick="alert('Admin Login')">Login</button></div></div>
+<div style="background:#0b2a5b;color:#fff;text-align:center;padding:16px">© 2026 Robin Model High School Khanna<br>robinmodelschoolkhanna@gmail.com</div>
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');window.scrollTo(0,0);}
+</script></body></html>
