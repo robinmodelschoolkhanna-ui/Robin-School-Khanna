@@ -1,14 +1,14 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robin Model High School Khanna</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f4f6fb}header{background:#0b2a5b;color:#fff;padding:14px;text-align:center}h1{font-size:22px}.btn{background:#ffc107;border:none;padding:13px 20px;border-radius:30px;font-weight:800;margin:5px;cursor:pointer;width:90%;max-width:320px}.box{background:#fff;margin:14px;padding:16px;border-radius:12px}input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}.page{display:none}.page.show{display:block}</style></head><body>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robin Model High School Khanna</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b2a5b"><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f4f6fb}header{background:#0b2a5b;color:#fff;padding:14px;text-align:center}h1{font-size:22px}.btn{background:#ffc107;border:none;padding:13px 20px;border-radius:30px;font-weight:800;margin:5px;cursor:pointer;width:90%;max-width:320px}.box{background:#fff;margin:14px;padding:16px;border-radius:12px}input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}.page{display:none}.page.show{display:block}</style></head><body>
 <header><h1>ROBIN MODEL HIGH SCHOOL<br><span style="color:#ffc107">KHANNA</span></h1><small>ESTD. 1972 • PSEB Mohali • Pre Nursery to 10th</small></header>
 <div style="background:#d60000;color:#fff;text-align:center;padding:12px;font-weight:800">🎉 No Admission Fee for First 51 Students! Session 2027-28</div>
 <div style="text-align:center;padding:14px">
-<button class="btn" onclick="go('admission')">📝 Apply For Admission</button><br>
-<button class="btn" onclick="go('job')">💼 Job Application</button><br>
-<button class="btn" onclick="go('principal')">👨‍💼 Principal Login</button><br>
-<button class="btn" onclick="go('teacher')">👩‍🏫 Teacher Login</button><br>
-<button class="btn" onclick="go('student')">🎓 Student Login</button><br>
-<button class="btn" onclick="go('accountant')">🧾 Accountant Login</button><br>
-<button class="btn" onclick="go('admin')">🔐 Admin Login</button><br>
+<button class="btn" data-apps="student" onclick="go('admission')">📝 Apply For Admission</button><br>
+<button class="btn" data-apps="student" onclick="go('job')">💼 Job Application</button><br>
+<button class="btn" data-apps="office" onclick="go('principal')">👨‍💼 Principal Login</button><br>
+<button class="btn" data-apps="teacher" onclick="go('teacher')">👩‍🏫 Teacher Login</button><br>
+<button class="btn" data-apps="student" onclick="go('student')">🎓 Student Login</button><br>
+<button class="btn" data-apps="office" onclick="go('accountant')">🧾 Accountant Login</button><br>
+<button class="btn" data-apps="office" onclick="go('admin')">🔐 Admin Login</button><br>
 <button class="btn" onclick="go('home')">🏠 Home</button>
 </div>
 <div id="home" class="page show"><div class="box"><h2>📢 Notice Board</h2><p>Admissions Open 2027-28 - Pre Nursery to 10th. No Admission Fee for First 51 Students.</p><h2>💰 Fee Notice</h2><p>Fee time te jama karvao. Jaankari layi office ch sampark karo.</p></div></div>
@@ -22,4 +22,12 @@
 <div style="background:#0b2a5b;color:#fff;text-align:center;padding:16px">© 2026 Robin Model High School Khanna<br>robinmodelschoolkhanna@gmail.com</div>
 <script>
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');window.scrollTo(0,0);}
+// 3 App wala lock
+const APP = new URLSearchParams(location.search).get('app');
+if(APP){
+  document.querySelectorAll('[data-apps]').forEach(b=>{
+    if(!b.getAttribute('data-apps').split(',').includes(APP)){ b.style.display='none'; if(b.nextElementSibling && b.nextElementSibling.tagName==='BR') b.nextElementSibling.style.display='none'; }
+  });
+  if(APP==='teacher') go('teacher');
+}
 </script></body></html>
