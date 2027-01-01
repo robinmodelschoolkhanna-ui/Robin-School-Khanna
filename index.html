@@ -111,7 +111,10 @@ body:JSON.stringify({action:'resume',name:jName.value,phone:jPhone.value,post:jP
 toast('✅ Application + Resume Save Ho Gaya');};r.readAsDataURL(f);}
 function dist(a,b,c,d){let R=6371000,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;
 let h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
-function staffAtt(kind){toast('📍 Location check ho rehi...');
+function staffAtt(kind){
+if((DATA.StaffAttendance||[]).some(x=>isToday(x[0])&&x[1]==CUR.name&&x[3]==kind))
+return alert('✅ Tuhadi '+kind+' attendance ajj pehla hi lag chuki hai, dubara nahi laggegi');
+toast('📍 Location check ho rehi...');
 navigator.geolocation.getCurrentPosition(p=>{let d=Math.round(dist(p.coords.latitude,p.coords.longitude,SCHOOL.lat,SCHOOL.lng));
 if(d>SCHOOL.rad)return alert('❌ Tusi school to '+d+' meter door ho');
 add('StaffAttendance',[new Date().toISOString(),CUR.name,CUR.role,kind,p.coords.latitude+','+p.coords.longitude,d+'m']);
@@ -120,10 +123,10 @@ function attSection(){let d=window._ad||today(),c=window._ac||'All';
 let a=(DATA.Attendance||[]).filter(x=>sameDate(x[0],d)&&(c=='All'||x[1]==c));
 let h=`<h3>📅 Date-wise + Class-wise Attendance</h3><input type="date" id="adDate" value="${d}">
 <select id="adCls"><option>All</option>${CLASSES.map(x=>`<option ${c==x?'selected':''}>${x}</option>`).join('')}</select>
-<button class="btn" onclick="window._ad=adDate.value;window._ac=adCls.value;renderDash()">🔍 Attendance Dekho</button>
-<div class="card">Present: ${a.filter(x=>x[3]=='Present').length} | Absent: ${a.filter(x=>x[3]=='Absent').length} | Leave: ${a.filter(x=>x[3]=='On Leave').length}</div>`;
-CLASSES.forEach(cl=>{if(c!='All'&&c!=cl)return;let r=a.filter(x=>x[1]==cl);if(!r.length)return;
-h+=`<div class="card"><b>Class ${cl}</b><br>`+r.map(x=>`${esc(x[2])}: ${esc(x[3])}`).join('<br>')+`</div>`;});
+<button class="btn" onclick="window._ad=adDate.value;window._ac=adCls.value;renderDash()">🔍 Attendance Dekho</button>`;
+['Present','On Leave','Absent'].forEach(st=>{let r=a.filter(x=>x[3]==st);
+h+=`<div class="card ${st=='Present'?'green':st=='Absent'?'red':''}"><b>${st=='Present'?'🟢':st=='On Leave'?'🟡':'🔴'} ${st} - Kul: ${r.length}</b><br>`+
+(r.length?r.map(x=>`${esc(x[2])} (${esc(x[1])})`).join('<br>'):'Koi nahi')+`</div>`;});
 return h+(a.length?'':'<div class="card red">Is date/class di koi attendance nahi lagi</div>');}
 function teacherAlert(){let hw=DATA.Homework||[],at=DATA.Attendance||[];let h='<h3>🚨 Ajj Kis Teacher Ne Kaam Nahi Kitta</h3>';
 users().filter(u=>u[0]=='teacher').forEach(t=>{let a=hw.some(x=>x[1]==t[3]&&isToday(x[0]));let b=at.some(x=>x[4]==t[3]&&isToday(x[0]));
@@ -133,6 +136,62 @@ return `<h3>👩‍🏫 Staff Attendance</h3><input type="date" id="sdDate" valu
 <button class="btn" onclick="window._sd=sdDate.value;renderDash()">🔍 Dekho</button>`+
 (s.length?s.map(x=>`<div class="card">${esc(x[1])} (${esc(x[2])}) - <b>${esc(x[3])}</b><br><span class="small">${new Date(x[0]).toLocaleString()} | ${esc(x[5])}</span></div>`).join('')
 :'<div class="card red">Is date nu kise ne attendance nahi lagai</div>');}
+function alreadyAtt(cls,name){return (DATA.Attendance||[]).some(x=>isToday(x[0])&&x[1]==cls&&x[2]==name);}
+function attRows(cls,stu){return stu.map((s,i)=>alreadyAtt(cls,s[3])
+?`<div class="card green"><b>${i+1}. ${esc(s[3])}</b> - ✅ Attendance lag chuki hai</div>`
+:`<div class="card attRow"><span><b>${i+1}. ${esc(s[3])}</b><br><span class="small">${esc(s[1])}</span></span><span>
+<label><input type="radio" name="st${i}" value="Present" checked> Present</label>
+<label><input type="radio" name="st${i}" value="On Leave"> Leave</label>
+<label><input type="radio" name="st${i}" value="Absent"> Absent</label></span></div>`).join('');}
+function viceAttSection(){let cls=window._vcls||'LKG';let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
+let h=`<h3>✅ Kise Vi Class Di Attendance Lagao</h3>
+<select id="vCls">${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
+<button class="btn" onclick="window._vcls=vCls.value;renderDash()">📋 Is Class Di List Kholo</button>
+<p><b>Class ${cls} - Kul Bache: ${stu.length}</b></p>`;
+h+=stu.length?attRows(cls,stu)+`<button class="btn" onclick="saveAtt('${cls}')">✅ Submit Attendance</button>`
+:'<div class="card red">Is class vich koi student nahi</div>';return h;}
+function updateAttSection(){let cls=window._uaCls||'LKG';
+let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
+let name=window._uaStu&&stu.some(s=>s[3]==window._uaStu)?window._uaStu:(stu[0]?stu[0][3]:'');
+let row=(DATA.Attendance||[]).find(x=>isToday(x[0])&&x[1]==cls&&x[2]==name);
+return `<h3>✏️ Update Attendance</h3><label><b>1. Select Class</b></label>
+<select id="uaCls">${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
+<button class="btn" onclick="window._uaCls=uaCls.value;window._uaStu='';renderDash()">📋 Is Class De Bache Kholo</button>
+<label><b>2. Select Student</b></label>
+<select id="uaStu" onchange="window._uaStu=this.value;renderDash()">
+${stu.map(s=>`<option ${name==s[3]?'selected':''}>${esc(s[3])}</option>`).join('')||'<option>Koi bacha nahi</option>'}</select>
+<div class="card ${row?'green':'red'}"><b>3. Current Attendance:</b> ${row?esc(row[3]):'Ajj hale nahi lagi'}</div>
+<label><b>4. Update Attendance</b></label>
+<select id="uaNew"><option>Present</option><option>On Leave</option><option>Absent</option></select>
+<button class="btn" onclick="updateAtt('${cls}')">✅ Update Karo</button>`;}
+async function updateAtt(cls){let name=uaStu.value;
+if(!name||name=='Koi bacha nahi')return alert('Pehla bacha select karo');
+let i=(DATA.Attendance||[]).findIndex(x=>isToday(x[0])&&x[1]==cls&&x[2]==name);
+if(i>=0)send({action:'updateCell',type:'Attendance',row:i,col:3,value:uaNew.value});
+else add('Attendance',[new Date().toISOString(),cls,name,uaNew.value,CUR.name]);
+toast('✅ '+name+' di attendance '+uaNew.value+' kar ditti');}
+function noticeAdmin(){let list=DATA.Notices||[];
+return `<h3>📢 Notice Update / Delete (Sirf Admin)</h3>`+
+(list.length?list.map((x,i)=>`<div class="card"><input id="ntEdit${i}" value="${esc(x[1])}">
+<button class="btn" onclick="updateNotice(${i})">✏️ Update Karo</button>
+<button class="btn btn2" onclick="delRow('Notices',${i})">🗑️ Delete Karo</button></div>`).join(''):'Koi notice nahi');}
+async function updateNotice(i){let v=document.getElementById('ntEdit'+i).value;
+if(!v)return alert('Notice khali na rakho');
+send({action:'updateCell',type:'Notices',row:i,col:1,value:v});}
+function picSection(){let list=DATA.Pictures||[];
+return `<h3>🖼️ Bacheyan Nu Picture + Remarks Bhejo</h3>
+<input id="picUrl" placeholder="Picture da link paste karo"><input id="picRemark" placeholder="Remarks likho">
+<select id="picCls"><option>All</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
+<button class="btn" onclick="addPicture()">📤 Picture Bhejo</button>
+<h3>🖼️ Bhejian Pictures (${list.length})</h3>`+
+(list.length?list.map((x,i)=>`<div class="card"><img src="${esc(x[1])}" style="width:100%;border-radius:10px">
+<br><b>${esc(x[2])}</b><br><span class="small">Class: ${esc(x[3])}</span><br>
+<button class="btn" onclick="delRow('Pictures',${i})">🗑️ Hatao</button></div>`).join(''):'Koi picture nahi bheji');}
+function addPicture(){if(!picUrl.value)return alert('Picture da link pao');
+add('Pictures',[new Date().toISOString(),picUrl.value,picRemark.value,picCls.value,CUR.name]);}
+function studentPics(){let list=(DATA.Pictures||[]).filter(x=>x[3]=='All'||x[3]==CUR.cls);
+return `<h3>🖼️ School Walon Picture</h3>`+(list.length?list.slice().reverse().map(x=>
+`<div class="card"><img src="${esc(x[1])}" style="width:100%;border-radius:10px"><br><b>${esc(x[2])}</b></div>`).join(''):'Koi picture nahi');}
 const RC_SUB=['English','Punjabi','Hindi','Maths','Science/EVS','S.St.','Computer/AI','Phy. Edu','Art','G.K.','Agriculture','Rhymes/Oral Test'];
 const RC_COL=['FA 1','SA 1','FA 2','SA 2 Theory','Practical','CCE'];const RC_MAX=[50,100,50,80,10,10];
 const RC_SKILL=['Aesthetic skills','Creativity skills','Literary skills','Mathematical skills','Physical skills','Scientific skills','Social skills','Technical skills'];
@@ -202,7 +261,9 @@ if(['teacher','vice','principal'].includes(CUR.role))h+=`<h3>📍 Meri Attendanc
 if(['admin','principal','vice'].includes(CUR.role))h+=attSection()+teacherAlert();
 if(['admin','principal'].includes(CUR.role))h+=staffSection();
 if(['principal','vice','admin'].includes(CUR.role))h+=rcSection();
-if(CUR.role=='admin'){
+if(CUR.role=='vice')h+=viceAttSection();
+if(['principal','admin'].includes(CUR.role))h+=updateAttSection();
+if(CUR.role=='admin'){h+=picSection();h+=noticeAdmin();
  h+=`<div class="card green">📍 School Location: ${SCHOOL.lat}, ${SCHOOL.lng} (${SCHOOL.rad}m)</div>`;
  h+=`<h3>🗂️ Sab De Panel</h3>`+['principal','vice','teacher','student','accountant'].map(r=>{let l=users().filter(u=>u[0]==r);
  return `<div class="card"><b>${r.toUpperCase()} (${l.length})</b><br>`+l.map(u=>`${esc(u[3])} | ${esc(u[1])} | PW: ${esc(u[2])} ${u[4]?'| '+esc(u[4]):''}`).join('<br>')+'</div>';}).join('');
@@ -222,9 +283,6 @@ if(['principal','vice'].includes(CUR.role)){
  <button class="btn" onclick="window._chk=chkCls.value;renderDash()">Check Karo</button>`;
  let th=hw.filter(x=>x[3]==(window._chk||'LKG')&&isToday(x[0]));
  h+=SUBJECTS.map(s=>{let f=th.find(x=>x[2]==s);return `<div class="card ${f?'green':'red'}">${s}: ${f?'✅ '+esc(f[1]):'❌ Nahi ditta'}</div>`;}).join('');}
-if(CUR.role=='principal')h+=`<h3>✏️ Attendance Correct</h3>`+(DATA.Attendance||[]).map((x,i)=>isToday(x[0])?`<div class="card">${esc(x[1])} - ${esc(x[2])} - ${esc(x[3])}
-<select id="att${i}"><option>Present</option><option>Absent</option><option>On Leave</option></select>
-<button class="btn" onclick="fixAtt(${i})">Update</button></div>`:'').join('');
 if(['teacher','principal','vice','admin'].includes(CUR.role)){
  let subs=CUR.role=='teacher'&&CUR.subjects?String(CUR.subjects).split(','):SUBJECTS;
  h+=`<h3>📚 Homework Pao</h3><select id="hwCls">${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
@@ -232,27 +290,24 @@ if(['teacher','principal','vice','admin'].includes(CUR.role)){
  <textarea id="hwText" placeholder="Homework likho"></textarea><button class="btn" onclick="postHomework()">Post Homework</button>
  <h3>📅 Homework History</h3><input type="date" id="hwDate" value="${window._hd||today()}">
  <button class="btn" onclick="window._hd=hwDate.value;renderDash()">History Dekho</button>`;}
-if(CUR.role=='teacher'){let cls=window._tcls||CUR.incharge||'LKG';let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
- h+=`<h3>✅ Students Attendance Lagao</h3><select id="tCls">${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
- <button class="btn" onclick="window._tcls=tCls.value;renderDash()">📋 Is Class Di List Kholo</button>
- <p><b>Class ${cls} - Kul Bache: ${stu.length}</b></p>`;
- h+=stu.length?stu.map((s,i)=>`<div class="card attRow"><span><b>${i+1}. ${esc(s[3])}</b><br><span class="small">${esc(s[1])}</span></span>
- <span><label><input type="radio" name="st${i}" value="Present" checked> Present</label>
- <label><input type="radio" name="st${i}" value="On Leave"> Leave</label>
- <label><input type="radio" name="st${i}" value="Absent"> Absent</label></span></div>`).join('')+
- `<button class="btn" onclick="saveAtt('${cls}')">✅ Submit Attendance</button>`
+if(CUR.role=='teacher'){let cls=CUR.incharge||'LKG';let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
+ h+=`<h3>✅ Students Attendance Lagao</h3><p><b>Meri Allotted Class: ${cls} - Kul Bache: ${stu.length}</b></p>`;
+ h+=stu.length?attRows(cls,stu)+`<button class="btn" onclick="saveAtt('${cls}')">✅ Submit Attendance</button>`
  :'<div class="card red">Is class vich koi student nahi</div>';}
-if(CUR.role=='student'){let my=hw.filter(x=>x[3]==CUR.cls);
+if(CUR.role=='student'){h+=studentPics();let my=hw.filter(x=>x[3]==CUR.cls);
  h+=`<h3>📚 Meri Class (${esc(CUR.cls)}) Da Homework</h3>`+(my.length?my.slice().reverse().map(x=>`<div class="card"><b>${esc(x[2])}</b><br>${esc(x[4])}</div>`).join(''):'Koi homework nahi');
  h+=`<h3>✍️ Remarks</h3><label><input type="radio" name="done" value="Done" style="width:auto"> ✅ Done</label><br>
  <label><input type="radio" name="done" value="Not Done" style="width:auto"> ❌ Not Done</label>
  <input id="repText" placeholder="Reply"><button class="btn" onclick="postReply()">Send Reply</button>`;
  let mf=fn.filter(x=>x[5]=='Approved'&&(x[1]==CUR.cls||x[2]==CUR.id||x[2]==CUR.name));
  h+=`<h3>💰 Mera Fee Notice</h3>`+(mf.map(x=>`<div class="card">Rs.${esc(x[3])} - ${esc(x[4])}</div>`).join('')||'Koi nahi');}
-if(CUR.role!='student'){let list=hw.map((x,i)=>({x,i})).filter(o=>!window._hd||sameDate(o.x[0],window._hd));
+if(CUR.role!='student'){let mySub=String(CUR.subjects||'').split(',').map(s=>s.trim());
+ let list=hw.map((x,i)=>({x,i})).filter(o=>(!window._hd||sameDate(o.x[0],window._hd))&&
+ (CUR.role!='teacher'||o.x[3]==CUR.incharge||mySub.includes(o.x[2])));
  h+=`<h3>📚 Homework (${list.length})</h3>`+list.slice().reverse().map(o=>`<div class="card"><b>${esc(o.x[2])} - ${esc(o.x[3])}</b><br>${esc(o.x[4])}
  ${CUR.role=='admin'?`<button class="btn" onclick="delRow('Homework',${o.i})">🗑️ Delete</button>`:''}</div>`).join('');
- h+=`<h3>💬 Replies (${rep.length})</h3>`+rep.map((x,i)=>({x,i})).slice().reverse().map(o=>`<div class="card">${esc(o.x[1])}: ${esc(o.x[2])} <b>${esc(o.x[3]||'')}</b>
+ let myRep=rep.map((x,i)=>({x,i})).filter(o=>CUR.role!='teacher'||o.x[4]==CUR.incharge);
+ h+=`<h3>💬 Replies (${myRep.length})</h3>`+myRep.slice().reverse().map(o=>`<div class="card">${esc(o.x[1])}: ${esc(o.x[2])} <b>${esc(o.x[3]||'')}</b>
  ${canDel?`<button class="btn" onclick="delRow('Replies',${o.i})">🗑️ Delete</button>`:''}</div>`).join('');}
 if(CUR.role=='accountant')h+=`<h3>🧾 Fee Notice</h3><select id="fnCls">${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
 <input id="fnStu" placeholder="Student"><input id="fnAmt" placeholder="Amount"><textarea id="fnText" placeholder="Notice"></textarea>
@@ -274,14 +329,14 @@ function addUser(){add('Users',[nuRole.value,nuId.value.toLowerCase(),nuPw.value
 async function allot(i){let u=users()[i].slice();u[5]=document.getElementById('sub'+i).value;u[6]=document.getElementById('inc'+i).value;
 let si=(DATA.Users||[]).findIndex(x=>String(x[1]).toLowerCase()==String(u[1]).toLowerCase());
 if(si>=0)send({action:'updateRow',type:'Users',row:si,values:u});else add('Users',u);}
-async function fixAtt(i){send({action:'updateCell',type:'Attendance',row:i,col:3,value:document.getElementById('att'+i).value});}
 function saveSetting(k,id){add('Settings',[k,document.getElementById(id).value]);}
 function postHomework(){if(!hwText.value)return alert('Homework likho');add('Homework',[new Date().toISOString(),CUR.name,hwSub.value,hwCls.value,hwText.value]);hwText.value='';}
 function postReply(){let d=document.querySelector('input[name=done]:checked');if(!d)return alert('Done / Not Done select karo');
 add('Replies',[new Date().toISOString(),CUR.name,repText.value,d.value,CUR.cls]);repText.value='';}
-function saveAtt(cls){let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
-stu.forEach((s,i)=>add('Attendance',[new Date().toISOString(),cls,s[3],document.querySelector('input[name=st'+i+']:checked').value,CUR.name]));
-toast('✅ '+stu.length+' Bacheyan Di Attendance Save Ho Gayi');}
+function saveAtt(cls){let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);let n=0;
+stu.forEach((s,i)=>{if(alreadyAtt(cls,s[3]))return;let r=document.querySelector('input[name=st'+i+']:checked');
+if(!r)return;n++;add('Attendance',[new Date().toISOString(),cls,s[3],r.value,CUR.name]);});
+toast(n?'✅ '+n+' Bacheyan Di Attendance Save Ho Gayi':'✅ Is class di attendance ajj pehla hi lag chuki hai');}
 function postFeeNotice(){add('FeeNotice',[new Date().toISOString(),fnCls.value,fnStu.value,fnAmt.value,fnText.value,'PendingVice',CUR.name]);}
 async function feeStatus(i,s){send({action:'updateCell',type:'FeeNotice',row:i,col:5,value:s});}
 function postNotice(){add('Notices',[new Date().toISOString(),ntText.value]);ntText.value='';}
