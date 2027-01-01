@@ -37,9 +37,12 @@ input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd
 <div id="loginPage" class="page"><div class="box"><h2 id="loginTitle">Login</h2><form onsubmit="login(event)">
 <input id="lId" autocomplete="username" placeholder="ID"><input id="lPw" type="password" autocomplete="current-password" placeholder="Password">
 <button class="btn" type="submit">Login</button></form></div></div>
-<div id="dash" class="page"><div class="box"><button id="dashBack" class="btn btn2" style="display:none" onclick="backTab()">⬅️ Vaapis</button>
-<h2 id="dashTitle"></h2><div id="dashBody">Loading...</div>
-<button class="btn" onclick="loadAll(true)">🔄 Refresh</button><button class="btn btn2" onclick="logout()">Logout</button></div></div>
+<div id="dash" class="page"><div class="box">
+<div style="position:sticky;top:0;background:#fff;z-index:50;padding:5px;text-align:center">
+<button class="btn" style="width:45%" onclick="loadAll(true)">🔄 Refresh</button>
+<button class="btn btn2" style="width:45%" onclick="logout()">Logout</button></div>
+<button id="dashBack" class="btn btn2" style="display:none" onclick="backTab()">⬅️ Vaapis</button>
+<h2 id="dashTitle"></h2><div id="dashBody">Loading...</div></div></div>
 <div id="toast">✅ Data Save Successfully</div>
 <div style="background:#0b2a5b;color:#fff;text-align:center;padding:16px">© 2026 Robin Model High School Khanna</div>
 <script>
@@ -95,7 +98,7 @@ let st=DATA.Settings||[];let pic=st.filter(x=>x[0]=='picture').pop();let soc=st.
 picBox.innerHTML=pic?`<img src="${pic[1]}" style="width:100%;border-radius:12px">`:'';
 socialBox.innerHTML=soc?`<p><a href="${soc[1]}" target="_blank">📱 Sadda Social Media</a></p>`:'';
 let fn=(DATA.FeeNotice||[]).filter(x=>x[5]=='Approved');
-feeHome.innerHTML=fn.length?fn.slice().reverse().map(x=>`<div class="card">Class ${esc(x[1])} ${esc(x[2])} - Rs.${esc(x[3])}<br>${esc(x[4])}</div>`).join(''):'Fee time te jama karvao.';}
+feeHome.innerHTML=fn.length?fn.slice().reverse().map(x=>`<div class="card">Class ${esc(x[1])} ${esc(x[2])} - Pending Rs.${esc(x[3])}<br>${esc(x[4])}</div>`).join(''):'Fee time te jama karvao.';}
 function login(e){e.preventDefault();let id=lId.value.trim().toLowerCase(),pw=lPw.value.trim();
 let u=users().find(x=>x[0]==ROLE&&String(x[1]).toLowerCase()==id&&String(x[2])==pw);
 if(!u)return alert('❌ Galat ID / Password');
@@ -180,31 +183,97 @@ if(!v)return alert('Notice khali na rakho');
 send({action:'updateCell',type:'Notices',row:i,col:1,value:v});}
 function picSection(){let list=DATA.Pictures||[];
 return `<h3>🖼️ Bacheyan Nu Picture + Remarks Bhejo</h3>
-<input id="picUrl" placeholder="Picture da link paste karo"><input id="picRemark" placeholder="Remarks likho">
+<label><b>📁 Gallery / File To Picture Choose Karo</b></label>
+<input type="file" id="picFile" accept="image/*">
+<input id="picUrl" placeholder="Ja picture da link paste karo"><input id="picRemark" placeholder="Remarks likho">
 <select id="picCls"><option>All</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
 <button class="btn" onclick="addPicture()">📤 Picture Bhejo</button>
 <h3>🖼️ Bhejian Pictures (${list.length})</h3>`+
 (list.length?list.map((x,i)=>`<div class="card"><img src="${esc(x[1])}" style="width:100%;border-radius:10px">
 <br><b>${esc(x[2])}</b><br><span class="small">Class: ${esc(x[3])}</span><br>
 <button class="btn" onclick="delRow('Pictures',${i})">🗑️ Hatao</button></div>`).join(''):'Koi picture nahi bheji');}
-function addPicture(){if(!picUrl.value)return alert('Picture da link pao');
+function addPicture(){let f=picFile.files[0];
+if(f){if(f.size>5*1024*1024)return alert('Picture 5MB to chhoti rakho');
+toast('⏳ Picture upload ho rehi...');let r=new FileReader();
+r.onload=async()=>{await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},
+body:JSON.stringify({action:'picture',remark:picRemark.value,cls:picCls.value,by:CUR.name,
+fileName:'pic_'+Date.now()+'_'+f.name,mime:f.type,data:r.result.split(',')[1]})});
+toast('✅ Picture Bhej Ditti');loadAll();};r.readAsDataURL(f);return;}
+if(!picUrl.value)return alert('Gallery to picture choose karo ja link pao');
 add('Pictures',[new Date().toISOString(),picUrl.value,picRemark.value,picCls.value,CUR.name]);}
 function studentPics(){let list=(DATA.Pictures||[]).filter(x=>x[3]=='All'||x[3]==CUR.cls);
 return `<h3>🖼️ School Walon Picture</h3>`+(list.length?list.slice().reverse().map(x=>
 `<div class="card"><img src="${esc(x[1])}" style="width:100%;border-radius:10px"><br><b>${esc(x[2])}</b></div>`).join(''):'Koi picture nahi');}
+function stuOptions(cls){return users().filter(u=>u[0]=='student'&&u[4]==cls)
+.map(s=>`<option>${esc(s[3])}</option>`).join('')||'<option>Koi bacha nahi</option>';}
+function feeForm(kind){let cls=window['_f'+kind]||'LKG';
+return `<label><b>Class</b></label><select id="${kind}Cls" onchange="window._f${kind}=this.value;renderDash()">
+${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
+<label><b>Student Name</b></label><select id="${kind}Stu">${stuOptions(cls)}</select>
+<input id="${kind}Amt" type="number" placeholder="Pending Amount">
+<textarea id="${kind}Text" placeholder="Notice"></textarea>`;}
+function feeUpdateSection(){let fn=DATA.FeeNotice||[],fe=DATA.Fees||[];let h='';
+h+=`<h3>✏️ Fee Notice Update Karo</h3>`+(fn.length?fn.map((x,i)=>`<div class="card">
+<b>${esc(x[1])} - ${esc(x[2])}</b> | Status: ${esc(x[5])}
+<input id="fnuAmt${i}" type="number" value="${esc(x[3])}" placeholder="Pending Amount">
+<input id="fnuText${i}" value="${esc(x[4])}" placeholder="Notice">
+<button class="btn" onclick="updFee('FeeNotice',${i},'fnu')">✅ Update Karo</button></div>`).join(''):'Koi nahi');
+h+=`<h3>✏️ Fee Entry Update Karo</h3>`+(fe.length?fe.map((x,i)=>`<div class="card">
+<b>${esc(x[2])} - ${esc(x[1])}</b>
+<input id="feuAmt${i}" type="number" value="${esc(x[3])}" placeholder="Pending Amount">
+<input id="feuText${i}" value="${esc(x[4]||'')}" placeholder="Notice">
+<button class="btn" onclick="updFee('Fees',${i},'feu')">✅ Update Karo</button></div>`).join(''):'Koi nahi');
+return h;}
+async function updFee(type,i,p){await send({action:'updateCell',type:type,row:i,col:3,value:document.getElementById(p+'Amt'+i).value});
+send({action:'updateCell',type:type,row:i,col:4,value:document.getElementById(p+'Text'+i).value});}
+function absentSection(){let span=window._absSpan||'1';
+let from=new Date();from.setDate(from.getDate()-(+span)+1);from.setHours(0,0,0,0);
+let a=(DATA.Attendance||[]).filter(x=>x[3]=='Absent'&&new Date(x[0])>=from);
+let h=`<h3>🔴 Classwise Absent Student List</h3><label><b>Time Span Select Karo</b></label>
+<select id="absSpan"><option value="1" ${span=='1'?'selected':''}>Ajj (Today)</option>
+<option value="7" ${span=='7'?'selected':''}>Pichhle 7 Din</option>
+<option value="30" ${span=='30'?'selected':''}>Pichhle 30 Din</option></select>
+<button class="btn" onclick="window._absSpan=absSpan.value;renderDash()">🔍 List Dekho</button>`;
+CLASSES.forEach(cl=>{let r=a.filter(x=>x[1]==cl);if(!r.length)return;
+h+=`<div class="card red"><b>Class: ${cl}</b><br><b>Number of Absent Students: ${r.length}</b><br>
+<b>Name of Absent Student:</b><br>${r.map(x=>esc(x[2])+' ('+new Date(x[0]).toLocaleDateString()+')').join('<br>')}</div>`;});
+return h+(a.length?'':'<div class="card green">Is time vich koi absent nahi</div>');}
+function allotSection(){let cls=window._alCls||'LKG';
+let h=`<h3>🎯 Teacher Nu Allot Karo</h3><label><b>1. Class Choose Karo</b></label>
+<select id="alCls" onchange="window._alCls=this.value;renderDash()">
+${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
+<p class="small">Har teacher de thalle is class de subjects tick karo. Ik teacher nu ik to wadh subject, te iko class de wadh subject vi allot ho sakde ne. Fer hor class choose karke hor allot karo, purane nahi udange.</p>`;
+users().forEach((u,i)=>{if(u[0]!='teacher')return;
+h+=`<div class="card"><b>${esc(u[3])}</b><br><span class="small">Hun allot: ${esc(u[5])||'Kuch nahi'} | Incharge: ${esc(u[6])||'-'}</span>
+<p><b>Class ${cls} De Subjects:</b></p>
+${SUBJECTS.map(s=>`<label style="display:block"><input type="checkbox" class="alSub${i}" value="${s}" style="width:auto" ${String(u[5]||'').includes(cls+':'+s)?'checked':''}> ${s}</label>`).join('')}
+<label><b>Class Incharge Allot Karo</b></label>
+<select id="alInc${i}"><option value="">Koi Nahi</option>
+${CLASSES.map(c=>`<option ${u[6]==c?'selected':''}>${c}</option>`).join('')}</select>
+<button class="btn" onclick="saveAllot(${i},'${cls}')">✅ Allot Karo</button></div>`;});
+return h;}
+async function saveAllot(i,cls){let u=users()[i].slice();
+let old=String(u[5]||'').split(',').map(s=>s.trim()).filter(s=>s&&!s.startsWith(cls+':'));
+let nw=[...document.querySelectorAll('.alSub'+i+':checked')].map(x=>cls+':'+x.value);
+u[5]=old.concat(nw).join(',');u[6]=document.getElementById('alInc'+i).value;
+let si=(DATA.Users||[]).findIndex(x=>String(x[1]).toLowerCase()==String(u[1]).toLowerCase());
+if(si>=0)send({action:'updateRow',type:'Users',row:si,values:u});else add('Users',u);
+toast('✅ '+u[3]+' nu allot ho gaya');}
+function mySubjects(){return [...new Set(String(CUR.subjects||'').split(',')
+.map(s=>s.includes(':')?s.split(':')[1].trim():s.trim()).filter(Boolean))];}
 const RC_SUB=['English','Punjabi','Hindi','Maths','Science/EVS','S.St.','Computer/AI','Phy. Edu','Art','G.K.','Agriculture','Rhymes/Oral Test'];
 const RC_COL=['FA 1','SA 1','FA 2','SA 2 Theory','Practical','CCE'];const RC_MAX=[50,100,50,80,10,10];
 const RC_SKILL=['Aesthetic skills','Creativity skills','Literary skills','Mathematical skills','Physical skills','Scientific skills','Social skills','Technical skills'];
 function rcGrade(p){return p>=91?'A1':p>=81?'A2':p>=71?'B1':p>=61?'B2':p>=51?'C1':p>=41?'C2':p>=33?'D':'E';}
 function rcSection(){let cls=window._rcCls||'LKG';let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
-let h=`<h3>🏆 Marksheet / Report Card Bharo</h3><p class="small">Eh sirf Principal, Vice Principal te Admin nu dikhda hai</p>
+let h=`<h3>🏆 Marksheet / Report Card Bharo</h3><p class="small">Eh sirf Principal, Vice Principal te Admin nu dikhda hai. Total/Grade sirf SA 2 Theory + Practical + CCE to banega.</p>
 <select id="rcCls">${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
 <button class="btn" onclick="window._rcCls=rcCls.value;renderDash()">📋 Is Class De Bache Kholo</button>
 <select id="rcStu">${stu.map(s=>`<option>${esc(s[3])}</option>`).join('')||'<option>Koi bacha nahi</option>'}</select>
 <input id="rcMother" placeholder="Mother Name"><input id="rcFather" placeholder="Father Name">
 <label>Date of Birth</label><input type="date" id="rcDob"><input id="rcSession" value="2026-27" placeholder="Session">
 <input id="rcHouse" placeholder="House"><input id="rcRoll" placeholder="Roll No">
-<h4>✏️ Kul Marks (Editable)</h4><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+<h4>✏️ Total Marks</h4><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
 ${RC_COL.map((c,i)=>`<label class="small">${c}<input type="number" id="rcMax${i}" value="${RC_MAX[i]}" oninput="rcCalc()"></label>`).join('')}</div>`;
 RC_SUB.forEach((s,i)=>{h+=`<div class="card"><b>${i<6?'Group A':'Group B'} - ${s}</b>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
@@ -213,17 +282,21 @@ ${RC_COL.map(c=>`<label class="small">${c}<input type="number" class="rcM" data-
 h+=`<h4>🌟 360° Progress</h4>`+RC_SKILL.map((s,i)=>`<label class="small">${s}
 <select id="rcSk${i}"><option>Beginner</option><option>Proficient</option><option>Advanced</option></select></label>`).join('');
 h+=`<input id="rcAtt" placeholder="Attendance e.g. 180/200"><input id="rcPos" placeholder="Position e.g. 1st">
-<select id="rcResult"><option>Pass</option><option>Fail</option><option>Promoted</option></select>
-<div class="card green"><b>Marks Obtained: <span id="rcObt">0</span> / <span id="rcFull">3600</span><br>
+<select id="rcResult"><option>Pass</option><option>Fail</option><option>Position Holder</option></select>
+<div class="card green"><b>Marks Obtained: <span id="rcObt">0</span> / <span id="rcFull">1200</span><br>
 Percentage: <span id="rcPer">0</span>% | Overall Grade: <span id="rcOG">E</span></b></div>
-<button class="btn" onclick="saveReport('${cls}')">💾 Report Card Save Karo</button>`;
+<button class="btn" onclick="saveReport('${cls}')">💾 Report Card Save / Update Karo</button>`;
 let list=DATA.ReportCards||[];
 h+=`<h3>📄 Save Kite Report Cards (${list.length})</h3>`+(list.length?list.map((x,i)=>`<div class="card">
 <b>${esc(x[2])}</b> - Class ${esc(x[1])}<br><span class="small">${esc(x[0])}</span><br>
 <button class="btn" onclick="viewReport(${i})">👁️ Dekho / Print Karo</button></div>`).join(''):'<div class="card">Hale koi report card save nahi hoya</div>');
 return h;}
-function rcCalc(){let max=RC_COL.reduce((a,c,i)=>a+(+document.getElementById('rcMax'+i).value||0),0);let obt=0;
-RC_SUB.forEach((s,i)=>{let t=0;document.querySelectorAll('.rcM[data-s="'+i+'"]').forEach(x=>t+=+x.value||0);
+function rcCalc(){let maxAll=RC_COL.map((c,i)=>+document.getElementById('rcMax'+i).value||0);
+let max=maxAll[3]+maxAll[4]+maxAll[5];let obt=0;
+RC_SUB.forEach((s,i)=>{let t=0;
+document.querySelectorAll('.rcM[data-s="'+i+'"]').forEach((x,j)=>{
+if(+x.value>maxAll[j]){x.value=maxAll[j];alert(s+' vich '+RC_COL[j]+' de marks Total Marks ('+maxAll[j]+') to wadh nahi bhar sakde');}
+if(j>=3)t+=+x.value||0;});
 obt+=t;document.getElementById('rcTot'+i).innerText=t+' / '+max;
 document.getElementById('rcGr'+i).innerText=max?rcGrade(t/max*100):'E';});
 let full=max*RC_SUB.length,p=full?obt/full*100:0;
@@ -236,11 +309,14 @@ roll:rcRoll.value,cls:cls,name:rcStu.value,by:CUR.name,
 max:RC_COL.map((x,i)=>+document.getElementById('rcMax'+i).value||0),marks:marks,
 skills:RC_SKILL.map((s,i)=>document.getElementById('rcSk'+i).value),att:rcAtt.value,pos:rcPos.value,
 result:rcResult.value,obt:c.obt,full:c.full,per:c.p.toFixed(1),grade:rcGrade(c.p)};
-add('ReportCards',[new Date().toISOString(),cls,rcStu.value,JSON.stringify(obj)]);
-toast('✅ '+rcStu.value+' Da Report Card Save Ho Gaya');}
+let ri=(DATA.ReportCards||[]).findIndex(x=>x[1]==cls&&x[2]==rcStu.value);
+if(ri>=0){send({action:'updateRow',type:'ReportCards',row:ri,values:[new Date().toISOString(),cls,rcStu.value,JSON.stringify(obj)]});
+toast('✅ '+rcStu.value+' Da Report Card Update Ho Gaya');}
+else{add('ReportCards',[new Date().toISOString(),cls,rcStu.value,JSON.stringify(obj)]);
+toast('✅ '+rcStu.value+' Da Report Card Save Ho Gaya');}}
 function viewReport(i){let o;try{o=JSON.parse(DATA.ReportCards[i][3]);}catch(e){return alert('Data kharab hai');}
-let max=o.max.reduce((a,b)=>a+b,0);
-let rows=RC_SUB.map((s,j)=>{let t=o.marks[j].reduce((a,b)=>a+b,0);
+let max=o.max[3]+o.max[4]+o.max[5];
+let rows=RC_SUB.map((s,j)=>{let t=o.marks[j][3]+o.marks[j][4]+o.marks[j][5];
 return `<tr><td>${s}</td>${o.marks[j].map(m=>`<td>${m}</td>`).join('')}<td><b>${t}</b></td><td><b>${rcGrade(max?t/max*100:0)}</b></td></tr>`;}).join('');
 let w=window.open('','_blank');w.document.write(`<html><head><title>Report Card</title>
 <style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:6px;text-align:center}td:first-child{text-align:left}</style></head><body>
@@ -248,6 +324,7 @@ let w=window.open('','_blank');w.document.write(`<html><head><title>Report Card<
 <p><b>Name:</b> ${o.name} &nbsp; <b>Class:</b> ${o.cls} &nbsp; <b>Roll No:</b> ${o.roll} &nbsp; <b>House:</b> ${o.house}<br>
 <b>Mother:</b> ${o.mother} &nbsp; <b>Father:</b> ${o.father} &nbsp; <b>DOB:</b> ${o.dob}</p>
 <table><tr><th>Subject</th>${RC_COL.map((c,j)=>`<th>${c}<br>(${o.max[j]})</th>`).join('')}<th>Total<br>(${max})</th><th>Grade</th></tr>${rows}</table>
+<p class="small">Total te Grade sirf SA 2 Theory + Practical + CCE to banya hai</p>
 <h4>360° Progress</h4><table>${RC_SKILL.map((s,j)=>`<tr><td>${s}</td><td>${o.skills[j]}</td></tr>`).join('')}</table>
 <p><b>Marks Obtained:</b> ${o.obt} / ${o.full} &nbsp; <b>Percentage:</b> ${o.per}% &nbsp; <b>Overall Grade:</b> ${o.grade}<br>
 <b>Position:</b> ${o.pos} &nbsp; <b>Attendance:</b> ${o.att} &nbsp; <b>Result:</b> ${o.result}</p>
@@ -263,6 +340,8 @@ if(['admin','principal'].includes(CUR.role))h+=staffSection();
 if(['principal','vice','admin'].includes(CUR.role))h+=rcSection();
 if(CUR.role=='vice')h+=viceAttSection();
 if(['principal','admin'].includes(CUR.role))h+=updateAttSection();
+if(CUR.role=='accountant')h+=absentSection();
+if(['accountant','admin'].includes(CUR.role))h+=feeUpdateSection();
 if(CUR.role=='admin'){h+=picSection();h+=noticeAdmin();
  h+=`<div class="card green">📍 School Location: ${SCHOOL.lat}, ${SCHOOL.lng} (${SCHOOL.rad}m)</div>`;
  h+=`<h3>🗂️ Sab De Panel</h3>`+['principal','vice','teacher','student','accountant'].map(r=>{let l=users().filter(u=>u[0]==r);
@@ -275,18 +354,15 @@ if(CUR.role=='admin'){h+=picSection();h+=noticeAdmin();
  h+=`<h3>🖼️ Picture / Social</h3><input id="setPic" placeholder="Picture link"><button class="btn" onclick="saveSetting('picture','setPic')">Picture Add</button>
  <input id="setSoc" placeholder="Social link"><button class="btn" onclick="saveSetting('social','setSoc')">Social Update</button>`;
  h+=`<h3>🗑️ Deleted History</h3>`+((DATA.Deleted||[]).slice().reverse().map(x=>`<div class="card">${esc(x[1])} ne ${esc(x[2])} delete kitta</div>`).join('')||'Koi nahi');}
-if(['principal','vice'].includes(CUR.role)){
- h+=`<h3>🎯 Teacher Nu Allot Karo</h3>`+users().map((u,i)=>u[0]=='teacher'?`<div class="card"><b>${esc(u[3])}</b>
- <input id="sub${i}" value="${esc(u[5])}"><input id="inc${i}" value="${esc(u[6])}">
- <button class="btn" onclick="allot(${i})">Allot Karo</button></div>`:'').join('');
+if(['principal','vice'].includes(CUR.role)){h+=allotSection();
  h+=`<h3>📚 Homework Check</h3><select id="chkCls">${CLASSES.map(c=>`<option ${window._chk==c?'selected':''}>${c}</option>`).join('')}</select>
  <button class="btn" onclick="window._chk=chkCls.value;renderDash()">Check Karo</button>`;
  let th=hw.filter(x=>x[3]==(window._chk||'LKG')&&isToday(x[0]));
  h+=SUBJECTS.map(s=>{let f=th.find(x=>x[2]==s);return `<div class="card ${f?'green':'red'}">${s}: ${f?'✅ '+esc(f[1]):'❌ Nahi ditta'}</div>`;}).join('');}
 if(['teacher','principal','vice','admin'].includes(CUR.role)){
- let subs=CUR.role=='teacher'&&CUR.subjects?String(CUR.subjects).split(','):SUBJECTS;
+ let subs=CUR.role=='teacher'&&CUR.subjects?mySubjects():SUBJECTS;
  h+=`<h3>📚 Homework Pao</h3><select id="hwCls">${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
- <select id="hwSub">${subs.map(s=>`<option>${s.trim()}</option>`).join('')}</select>
+ <select id="hwSub">${subs.map(s=>`<option>${s}</option>`).join('')}</select>
  <textarea id="hwText" placeholder="Homework likho"></textarea><button class="btn" onclick="postHomework()">Post Homework</button>
  <h3>📅 Homework History</h3><input type="date" id="hwDate" value="${window._hd||today()}">
  <button class="btn" onclick="window._hd=hwDate.value;renderDash()">History Dekho</button>`;}
@@ -300,8 +376,8 @@ if(CUR.role=='student'){h+=studentPics();let my=hw.filter(x=>x[3]==CUR.cls);
  <label><input type="radio" name="done" value="Not Done" style="width:auto"> ❌ Not Done</label>
  <input id="repText" placeholder="Reply"><button class="btn" onclick="postReply()">Send Reply</button>`;
  let mf=fn.filter(x=>x[5]=='Approved'&&(x[1]==CUR.cls||x[2]==CUR.id||x[2]==CUR.name));
- h+=`<h3>💰 Mera Fee Notice</h3>`+(mf.map(x=>`<div class="card">Rs.${esc(x[3])} - ${esc(x[4])}</div>`).join('')||'Koi nahi');}
-if(CUR.role!='student'){let mySub=String(CUR.subjects||'').split(',').map(s=>s.trim());
+ h+=`<h3>💰 Mera Fee Notice</h3>`+(mf.map(x=>`<div class="card">Pending Rs.${esc(x[3])} - ${esc(x[4])}</div>`).join('')||'Koi nahi');}
+if(CUR.role!='student'&&CUR.role!='accountant'){let mySub=mySubjects();
  let list=hw.map((x,i)=>({x,i})).filter(o=>(!window._hd||sameDate(o.x[0],window._hd))&&
  (CUR.role!='teacher'||o.x[3]==CUR.incharge||mySub.includes(o.x[2])));
  h+=`<h3>📚 Homework (${list.length})</h3>`+list.slice().reverse().map(o=>`<div class="card"><b>${esc(o.x[2])} - ${esc(o.x[3])}</b><br>${esc(o.x[4])}
@@ -309,16 +385,16 @@ if(CUR.role!='student'){let mySub=String(CUR.subjects||'').split(',').map(s=>s.t
  let myRep=rep.map((x,i)=>({x,i})).filter(o=>CUR.role!='teacher'||o.x[4]==CUR.incharge);
  h+=`<h3>💬 Replies (${myRep.length})</h3>`+myRep.slice().reverse().map(o=>`<div class="card">${esc(o.x[1])}: ${esc(o.x[2])} <b>${esc(o.x[3]||'')}</b>
  ${canDel?`<button class="btn" onclick="delRow('Replies',${o.i})">🗑️ Delete</button>`:''}</div>`).join('');}
-if(CUR.role=='accountant')h+=`<h3>🧾 Fee Notice</h3><select id="fnCls">${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
-<input id="fnStu" placeholder="Student"><input id="fnAmt" placeholder="Amount"><textarea id="fnText" placeholder="Notice"></textarea>
-<button class="btn" onclick="postFeeNotice()">Approval Layi Bhejo</button>`;
+if(CUR.role=='accountant')h+=`<h3>🧾 Fee Notice</h3>`+feeForm('fn')+
+`<button class="btn" onclick="postFeeNotice()">Approval Layi Bhejo</button>`;
 if(['vice','principal','admin','accountant'].includes(CUR.role))
- h+=`<h3>💰 Fee Notices</h3>`+fn.map((x,i)=>`<div class="card">${esc(x[1])} ${esc(x[2])} Rs.${esc(x[3])}<br>${esc(x[4])}<br>Status: <b>${esc(x[5])}</b>
+ h+=`<h3>💰 Fee Notices</h3>`+fn.map((x,i)=>`<div class="card">${esc(x[1])} ${esc(x[2])} Pending Rs.${esc(x[3])}<br>${esc(x[4])}<br>Status: <b>${esc(x[5])}</b>
  ${CUR.role=='vice'&&x[5]=='PendingVice'?`<button class="btn" onclick="feeStatus(${i},'PendingPrincipal')">✅ Vice Approve</button>`:''}
  ${CUR.role=='principal'&&x[5]=='PendingPrincipal'?`<button class="btn" onclick="feeStatus(${i},'Approved')">✅ Principal Approve</button>`:''}</div>`).join('');
 if(['accountant','principal','admin'].includes(CUR.role))
- h+=`<h3>🧾 Fee Entry</h3><input id="feeName" placeholder="Naam"><input id="feeCls" placeholder="Class"><input id="feeAmt" placeholder="Amount">
- <button class="btn" onclick="postFee()">Save Fee</button>`+fees.slice().reverse().map(f=>`<div class="card">${esc(f[1])} - ${esc(f[2])} - Rs.${esc(f[3])}</div>`).join('');
+ h+=`<h3>🧾 Fee Entry</h3>`+feeForm('fe')+
+ `<button class="btn" onclick="postFee()">Save Fee</button>`+
+ fees.slice().reverse().map(f=>`<div class="card">${esc(f[2])} - ${esc(f[1])} - Pending Rs.${esc(f[3])}<br>${esc(f[4]||'')}</div>`).join('');
 if(['admin','principal'].includes(CUR.role))
  h+=`<h3>📢 Notice Pao</h3><input id="ntText" placeholder="Notice"><button class="btn" onclick="postNotice()">Post Notice</button>
  <h3>👥 Admissions (${adm.length})</h3>`+adm.slice().reverse().map(a=>`<div class="card">${esc(a[1])} - ${esc(a[3])} - ${esc(a[2])}</div>`).join('')+
@@ -326,9 +402,6 @@ if(['admin','principal'].includes(CUR.role))
 dashBody.innerHTML=h;}
 async function delRow(t,i){if(!confirm('Delete?'))return;send({action:'deleteRow',type:t,row:i,by:CUR.name});}
 function addUser(){add('Users',[nuRole.value,nuId.value.toLowerCase(),nuPw.value,nuName.value,nuCls.value,nuSub.value,nuInc.value]);}
-async function allot(i){let u=users()[i].slice();u[5]=document.getElementById('sub'+i).value;u[6]=document.getElementById('inc'+i).value;
-let si=(DATA.Users||[]).findIndex(x=>String(x[1]).toLowerCase()==String(u[1]).toLowerCase());
-if(si>=0)send({action:'updateRow',type:'Users',row:si,values:u});else add('Users',u);}
 function saveSetting(k,id){add('Settings',[k,document.getElementById(id).value]);}
 function postHomework(){if(!hwText.value)return alert('Homework likho');add('Homework',[new Date().toISOString(),CUR.name,hwSub.value,hwCls.value,hwText.value]);hwText.value='';}
 function postReply(){let d=document.querySelector('input[name=done]:checked');if(!d)return alert('Done / Not Done select karo');
@@ -340,7 +413,7 @@ toast(n?'✅ '+n+' Bacheyan Di Attendance Save Ho Gayi':'✅ Is class di attenda
 function postFeeNotice(){add('FeeNotice',[new Date().toISOString(),fnCls.value,fnStu.value,fnAmt.value,fnText.value,'PendingVice',CUR.name]);}
 async function feeStatus(i,s){send({action:'updateCell',type:'FeeNotice',row:i,col:5,value:s});}
 function postNotice(){add('Notices',[new Date().toISOString(),ntText.value]);ntText.value='';}
-function postFee(){add('Fees',[new Date().toISOString(),feeName.value,feeCls.value,feeAmt.value]);}
+function postFee(){add('Fees',[new Date().toISOString(),feStu.value,feCls.value,feAmt.value,feText.value]);}
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;installBtn.style.display='inline-block';});
 async function installApp(){if(deferred)deferred.prompt();else alert('Chrome menu > Install app');}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
