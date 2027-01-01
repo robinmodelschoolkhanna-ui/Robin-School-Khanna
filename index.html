@@ -27,7 +27,7 @@
 const SHEET_URL="https://script.google.com/macros/s/AKfycby6hwxwnL7cyTHcwXF3Aors9mDtYUpI1Ck0jGoIY3fzPMDZWA_UHwSbBqLSfNyxZexH/exec";
 let DATA={Homework:[],Replies:[],Admissions:[],Fees:[],Notices:[],Jobs:[]};let CUR=null;
 const USERS={principal:{id:'principal',pw:'1234',name:'Principal'},vice:{id:'vice',pw:'1234',name:'Vice Principal'},admin:{id:'admin',pw:'1234',name:'Admin'},teacher:{id:'teacher',pw:'1234',name:'Teacher'},student:{id:'student',pw:'1234',name:'Student'},accountant:{id:'accountant',pw:'1234',name:'Accountant'}};
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');window.scrollTo(0,0);}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');document.getElementById(id).scrollIntoView({behavior:'smooth'});}
 async function send(data){await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});}
 async function loadAll(refresh){try{let r=await fetch(SHEET_URL);DATA=await r.json();}catch(e){}renderHome();if(CUR)renderDash();if(refresh)alert('✅ Data Refresh Ho Gaya');}
 function renderHome(){let n=DATA.Notices||[];document.getElementById('noticeList').innerHTML=n.length?n.slice().reverse().map(x=>`<div class="card">${x[1]}<br><span class="small">${x[0]}</span></div>`).join(''):'<p>Admissions Open 2027-28 - Pre Nursery to 10th. No Admission Fee for First 51 Students.</p>';}
