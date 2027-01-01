@@ -7,8 +7,7 @@
 input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
 .page{display:none}.page.show{display:block}.card{border:1px solid #eee;padding:10px;border-radius:10px;margin:8px 0;background:#f9faff}
 .red{background:#ffe5e5}.green{background:#e5ffe9}.small{font-size:13px;color:#555}
-.attRow{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.attRow label{font-size:14px;font-weight:700}.attRow input{width:auto}
+.attRow{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.attRow input{width:auto}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0a7a2e;color:#fff;padding:14px 22px;border-radius:30px;font-weight:800;display:none;z-index:99}</style></head><body>
 <header><h1>ROBIN MODEL HIGH SCHOOL<br><span style="color:#ffc107">KHANNA</span></h1>
 <small>ESTD. 1972 • PSEB Mohali • Pre Nursery to 10th</small><div id="who"></div>
@@ -25,59 +24,57 @@ input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd
 <button class="btn" data-apps="office" onclick="go('loginPage');setRole('admin')">🔐 Admin Login</button><br>
 <button class="btn" onclick="go('home')">🏠 Home</button></div>
 <div id="backBtn" style="text-align:center;display:none"><button class="btn btn2" onclick="backTab()">⬅️ Vaapis</button></div>
-
 <div id="home" class="page show"><div class="box"><div id="picBox"></div><h2>📢 Notice Board</h2><div id="noticeList">Loading...</div>
 <h2>💰 Fee Notice</h2><div id="feeHome"></div>
-<p><a href="https://maps.app.goo.gl/FHNnePhWSjuSKFtm9" target="_blank">📍 School Di Location - Google Maps</a></p>
-<div id="socialBox"></div></div></div>
-
+<p><a href="https://maps.app.goo.gl/FHNnePhWSjuSKFtm9" target="_blank">📍 School Di Location - Google Maps</a></p><div id="socialBox"></div></div></div>
 <div id="admission" class="page"><div class="box"><h2>📝 Admission Form</h2><input id="aName" placeholder="Bache da Naam">
-<input id="aPhone" placeholder="Parent Phone"><select id="aClass"></select>
-<button class="btn" onclick="saveAdmission()">Submit</button></div></div>
-
-<div id="job" class="page"><div class="box"><h2>💼 Job Application</h2>
-<input id="jName" placeholder="Apna Naam"><input id="jPhone" placeholder="Phone Number">
-<select id="jPost">
-<option>Principal</option><option>Vice Principal</option><option>TGT Teacher</option><option>PRT Teacher</option>
-<option>NTT Teacher</option><option>PGT Teacher</option><option>Computer Teacher</option><option>Music Teacher</option>
-<option>Art Teacher</option><option>DP Teacher</option><option>PT Teacher</option><option>Clerk</option>
-<option>Accountant</option><option>Receptionist</option><option>Librarian</option><option>Lab Assistant</option>
-<option>Helper / Aaya</option><option>Driver</option><option>Conductor</option><option>Peon</option><option>Sweeper</option><option>Guard</option>
-</select>
-<input id="jQual" placeholder="Qualification e.g. B.A, B.Ed / M.A, B.Ed / ETT / NTT">
-<textarea id="jExp" placeholder="Experience - kithe te kinne saal padhaya"></textarea>
-<label><b>📄 Upload Resume (PDF / Photo)</b></label>
-<input type="file" id="jResume" accept=".pdf,.doc,.docx,image/*">
+<input id="aPhone" placeholder="Parent Phone"><select id="aClass"></select><button class="btn" onclick="saveAdmission()">Submit</button></div></div>
+<div id="job" class="page"><div class="box"><h2>💼 Job Application</h2><input id="jName" placeholder="Apna Naam"><input id="jPhone" placeholder="Phone Number">
+<select id="jPost"><option>Principal</option><option>Vice Principal</option><option>TGT Teacher</option><option>PRT Teacher</option><option>NTT Teacher</option><option>PGT Teacher</option><option>Computer Teacher</option><option>Music Teacher</option><option>Art Teacher</option><option>DP Teacher</option><option>PT Teacher</option><option>Clerk</option><option>Accountant</option><option>Receptionist</option><option>Librarian</option><option>Lab Assistant</option><option>Helper / Aaya</option><option>Driver</option><option>Conductor</option><option>Peon</option><option>Sweeper</option><option>Guard</option></select>
+<input id="jQual" placeholder="Qualification"><textarea id="jExp" placeholder="Experience"></textarea>
+<label><b>📄 Upload Resume</b></label><input type="file" id="jResume" accept=".pdf,.doc,.docx,image/*">
 <button class="btn" onclick="saveJob()">Submit Application</button></div></div>
-
-<div id="loginPage" class="page"><div class="box"><h2 id="loginTitle">Login</h2>
-<form id="loginForm" autocomplete="on" onsubmit="login(event)">
-<input id="lId" name="username" autocomplete="username" placeholder="ID">
-<input id="lPw" name="password" type="password" autocomplete="current-password" placeholder="Password">
+<div id="loginPage" class="page"><div class="box"><h2 id="loginTitle">Login</h2><form onsubmit="login(event)">
+<input id="lId" autocomplete="username" placeholder="ID"><input id="lPw" type="password" autocomplete="current-password" placeholder="Password">
 <button class="btn" type="submit">Login</button></form></div></div>
-
-<div id="dash" class="page"><div class="box">
-<button id="dashBack" class="btn btn2" style="display:none" onclick="backTab()">⬅️ Vaapis</button>
+<div id="dash" class="page"><div class="box"><button id="dashBack" class="btn btn2" style="display:none" onclick="backTab()">⬅️ Vaapis</button>
 <h2 id="dashTitle"></h2><div id="dashBody">Loading...</div>
 <button class="btn" onclick="loadAll(true)">🔄 Refresh</button><button class="btn btn2" onclick="logout()">Logout</button></div></div>
 <div id="toast">✅ Data Save Successfully</div>
 <div style="background:#0b2a5b;color:#fff;text-align:center;padding:16px">© 2026 Robin Model High School Khanna</div>
-
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxihzolcTDGs9U9eTIIe64gf6LEH4sKoo3I21BCVk-gnVIeXIEog4aIh3N7f_Dd4kCs5A/exec";
 const SCHOOL={lat:30.7045,lng:76.230677,rad:300};
-const CLASSES=['Pre Nursery','Nursery','KG','1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'];
-const SUBJECTS=['Punjabi','Hindi','English','Maths','Science','Social Science','Computer','GK','Art','Physical Education'];
+const CLASSES=['Pre Nursery','Nursery','LKG','UKG','KG','1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'];
+const SUBJECTS=['Punjabi','Hindi','English','Maths','Science','Social Science','Computer','GK','Art','Agriculture','Physical Education'];
 let DATA={},CUR=null,ROLE='student',HISTORY=['home'];
 let DEF=[['principal','principal','1234','Principal','','',''],['vice','vice','1234','Vice Principal','','',''],
-['admin','admin','1234','Admin','','',''],['teacher','teacher','1234','Teacher','','Punjabi,Maths','5th'],
+['admin','admin','1234','Admin','','',''],['teacher','teacher','1234','Teacher','','Punjabi,Maths','LKG'],
 ['student','student','1234','Student','5th','',''],['accountant','accountant','1234','Accountant','','','']];
+const STU={
+'LKG':'Aamira,Aekansh,Akshara,Ankush,Ansh,Arman,Chahat,Charvi,Dilkom Kumar,Dishant Yadav,Garima,Gurmanjot Singh,Jiyansh,Kashishka,Kavya,Kavyansh,Madhav Rajput,Mannat Rani,Naman,Nidhi,Piyush,Rachit,Radhika Kumari,Rehan,Sandhiya,Shiva,Sonia,Urvashi,Yashveer Singh,Anaya',
+'UKG':'Anushka Choudhary,Anshu,Avansh,Banti Kumar,Banty Kumar,Chhavi,Dhruv,Harshit,Jay,Jiya,Karan Kumar,Manjeet Kumar,Nebhu,Nitesh Kumar,Ratan,Rihaan Kumar,Rudra,Saransh,Shalini Kumari,Siya',
+'Nursery':'Aayza,Aahirao,Aman Jha,Arsh,Avneet,Ayush Kumar,Bani,Chirag,Devbhi,Gurjot Kaur,Gurnoor Kaur,Harsh Kumar,Hardik Singh,Jasmeen Kaur,Jaspreet,Kavya,Mahi,Maira,Manha,Mandeep Singh,Mayra,Om Kumar,Prachi Kumari,Privansh,Ridhima,Ritika,Samreen Kaur,Saransh,Simrat Kaur,Somya',
+'1st':'Anaya,Anaya,Antonia,Arpajita,Arav,Drishti,Hridayansh Tiwari,Ishika,Khushi Kumari,Parmod Kumar,Radhika,Rashika,Raghav,Shivam Kumari,Vansh,Yuvraj Kumar',
+'2nd':'Arham Sheikh,Arman Singh,Deepak Kumar,Divyanshu Lohbhatia,Mayank,Natasha,Nihal Singh,Nisha Kumari,Nisha Kumari,Raman,Rishav,Sehajpreet Singh,Shiva,Shivay Kumar',
+'3rd':'Aahil Khan,Aman Mishra,Chahat,Daksh,Dityam,Dristy,Gopi,Gurnoor Kaur,Harshika Rani,Japnajot Singh,Jaswinder,Krish Gandhi,Laveena,Lavish,Lavisha,Mishty,Navya Sharma,Partibha,Partik Kumar,Pinky,Raj,Reshvik,Rishav Kumar,Rishav Kumar,Ronak,Siya,Soumya,Srishty,Sundram Pandey,Tisha,Zuveen',
+'4th':'Agamveer Singh,Ansh,Arman,Avni,Ayan,Ayush Yadav,Chirag,Dananjay Chauhan,Divyansh,Ishmeet Kaur,Jasneet Kumari,Jeet,Kartik,Kavya,Kushal,Manav Singh,Manikrat Kaur,Naina,Nakul Puri,Nakul Puri,Nitansh,Prachi,Rachna,Radhika,Riyansh,Samrat,Shivansh,Tanu,Tiyansh Kumar,Yug',
+'5th':'Amanpreet Singh,Anika,Daksh,Davish,Deepika,Enayat,Gayatri,Harry,Kartik,Manik Kumar,Naina,Naman Kumar,Payal,Rahul Kumar,Rajbir Kumar,Raneet Haldwani,Ritika Kumari,Satyam Kumar,Shivanya,Siya,Sukhmani Kaur,Swarnim Mehra',
+'6th':'Aditya Kumar,Aditya Kumar,Anjali Kumar,Arshpreet Singh,Deepika,Dhani,Grishma,Harry Singh,Harshit Kumar,Heena,Kanika,Karanveer,Kirti,Krishna,Madhav Verma,Mahira,Manav,Mansi,Manvi Kumar,Prince Kumar,Priya Kumari,Rishav Kumar,Sandhya,Vedansh',
+'7th':'Ananya,Anushka,Armaan Ahmad,Chetna,Dakshay,Gagandeep Kaur,Gagandeep Kaur,Indu,Jashandeep Singh,Jasleen Kaur,Jiya,Kanika,Karan Kalia,Kartik Mehra,Mayank Mishra,Mohd Sameer,Monika,Natik,Netik,Pardeep Singh,Prerna,Radhika,Rishika,Riyaan Kumar,Sakshi,Satyam,Tarun Sharma,Vaishnavi,Vanshika,Vivaan,Vivaan,Yashveen Sahrawal',
+'8th':'Aaryan,Akanksha,Amritpal,Ankit Kumar,Apoorva,Arusha,Daksh,Dev Kumar,Drishti,Grisha,Gurkirat Singh,Harshit,Himanshu,Ishika,Jaisleen,Jasmeet Kaur,Kavita,Kavya,Kirti,Lavish,Laxman Kumar,Manit Sharma,Mayank,Mayank,Neha,Raghav,Rimjim,Sandeep Uttam,Sujata,Sujata,Sukhmanpreet Kaur,Tanishka,Taranjeet Singh,Taranpreet Kaur,Tejasv Singh,Vansh,Vansh',
+'9th':'Aaditi,Abhishek,Amandeep Singh,Anushka,Ayush Kumari,Chahat,Diksha,Gurnoor Singh,Harshit,Himanshi,Jeevika Rani,Kanika,Kartik,Krish,Lakshmi Devi,Lovedeep Singh,Mahi,Manmeet Singh,Mayank,Mayank,Naina,Neha Kumari,Pareena,Parneeta,Prabhdeep Singh,Prachi,Preet Kaur,Sakshi,Sidhant,Vanshika,Vicky',
+'10th':'Arshpreet Kaur,Ashish,Bibas Singh,Damanpreet Kaur,Ganisha,Gurmanveer Singh,Harshita,Jasmeen Kaur,Kajal Chauhan,Khushboo,Khushpreet Kaur,Khwaish Sharma,Laksh,Love Kumar,Mannat Kaur,Naina,Neha Kumari,Parth Chhokar,Radhika Rattra,Rohit Mishra,Sakshi,Sheetal,Vaishnavi,Vineet,Kirti,Kriti,Krishan,Anjali Chauhan'};
+Object.keys(STU).forEach(cls=>{let seen={};STU[cls].split(',').forEach(name=>{
+let first=name.split(' ')[0].toLowerCase().replace(/[^a-z]/g,'');seen[first]=(seen[first]||0)+1;
+let dup=seen[first]>1?seen[first]:'';let code=cls=='Nursery'?'nur':cls.toLowerCase();
+let id=cls=='LKG'?first+dup+'123':(['8th','9th','10th'].includes(cls)?first+dup+code+'123':first+dup+'_'+code+'123');
+DEF.push(['student',id,'1234',name,cls,'','']);});});
 aClass.innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join('');
-function users(){let u=(DATA.Users||[]).filter(r=>r[0]);return u.length?u:DEF;}
+function users(){let u=(DATA.Users||[]).filter(r=>r[0]&&r[0]!='role');let ids=u.map(x=>String(x[1]).toLowerCase());
+return DEF.filter(d=>!ids.includes(String(d[1]).toLowerCase())).concat(u);}
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');
-menu.style.display=id=='home'?'block':'none';
-/* Vaapis sirf Admin nu, ja login to pehla */
-backBtn.style.display=(id=='home'||id=='dash')?'none':'block';
+menu.style.display=id=='home'?'block':'none';backBtn.style.display=(id=='home'||id=='dash')?'none':'block';
 dashBack.style.display=(CUR&&CUR.role=='admin')?'inline-block':'none';
 if(HISTORY[HISTORY.length-1]!=id)HISTORY.push(id);window.scrollTo(0,0);}
 function backTab(){if(CUR&&CUR.role!='admin')return;HISTORY.pop();let p=HISTORY[HISTORY.length-1]||'home';if(p=='dash'&&!CUR)p='home';go(p);}
@@ -107,171 +104,190 @@ who.innerText='Logged in: '+CUR.name+' ('+CUR.role+')';go('dash');loadAll();}
 function logout(){CUR=null;who.innerText='';HISTORY=['home'];go('home');}
 function saveAdmission(){if(!aName.value)return alert('Naam likho');add('Admissions',[new Date().toISOString(),aName.value,aPhone.value,aClass.value]);aName.value='';aPhone.value='';}
 function saveJob(){if(!jName.value)return alert('Naam likho');if(!jQual.value)return alert('Qualification likho');
-let f=jResume.files[0];
-if(!f){add('Jobs',[new Date().toISOString(),jName.value,jPhone.value,jPost.value,jExp.value+' | Qualification: '+jQual.value,'Resume nahi paya']);return;}
-if(f.size>5*1024*1024)return alert('Resume 5MB to chhota rakho');
-toast('⏳ Resume upload ho reha...');
-let r=new FileReader();r.onload=async()=>{let b64=r.result.split(',')[1];
-await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'resume',name:jName.value,phone:jPhone.value,post:jPost.value,qual:jQual.value,exp:jExp.value,fileName:jName.value+'_'+f.name,mime:f.type,data:b64})});
-toast('✅ Application + Resume Save Ho Gaya');jName.value='';jPhone.value='';jQual.value='';jExp.value='';jResume.value='';};
-r.readAsDataURL(f);}
-
+let f=jResume.files[0];if(!f){add('Jobs',[new Date().toISOString(),jName.value,jPhone.value,jPost.value,jExp.value+' | Qualification: '+jQual.value,'Resume nahi paya']);return;}
+if(f.size>5*1024*1024)return alert('Resume 5MB to chhota rakho');toast('⏳ Resume upload ho reha...');
+let r=new FileReader();r.onload=async()=>{await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},
+body:JSON.stringify({action:'resume',name:jName.value,phone:jPhone.value,post:jPost.value,qual:jQual.value,exp:jExp.value,fileName:jName.value+'_'+f.name,mime:f.type,data:r.result.split(',')[1]})});
+toast('✅ Application + Resume Save Ho Gaya');};r.readAsDataURL(f);}
 function dist(a,b,c,d){let R=6371000,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;
 let h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 function staffAtt(kind){toast('📍 Location check ho rehi...');
 navigator.geolocation.getCurrentPosition(p=>{let d=Math.round(dist(p.coords.latitude,p.coords.longitude,SCHOOL.lat,SCHOOL.lng));
-if(d>SCHOOL.rad)return alert('❌ Tusi school to '+d+' meter door ho. Attendance sirf school vich lagegi');
+if(d>SCHOOL.rad)return alert('❌ Tusi school to '+d+' meter door ho');
 add('StaffAttendance',[new Date().toISOString(),CUR.name,CUR.role,kind,p.coords.latitude+','+p.coords.longitude,d+'m']);
-},()=>alert('❌ Location ON karo, bina location attendance nahi lagegi'),{enableHighAccuracy:true,timeout:10000});}
-
+},()=>alert('❌ Location ON karo'),{enableHighAccuracy:true,timeout:10000});}
 function attSection(){let d=window._ad||today(),c=window._ac||'All';
 let a=(DATA.Attendance||[]).filter(x=>sameDate(x[0],d)&&(c=='All'||x[1]==c));
-let h=`<h3>📅 Date-wise + Class-wise Attendance</h3>
-<input type="date" id="adDate" value="${d}"><select id="adCls"><option>All</option>${CLASSES.map(x=>`<option ${c==x?'selected':''}>${x}</option>`).join('')}</select>
+let h=`<h3>📅 Date-wise + Class-wise Attendance</h3><input type="date" id="adDate" value="${d}">
+<select id="adCls"><option>All</option>${CLASSES.map(x=>`<option ${c==x?'selected':''}>${x}</option>`).join('')}</select>
 <button class="btn" onclick="window._ad=adDate.value;window._ac=adCls.value;renderDash()">🔍 Attendance Dekho</button>
 <div class="card">Present: ${a.filter(x=>x[3]=='Present').length} | Absent: ${a.filter(x=>x[3]=='Absent').length} | Leave: ${a.filter(x=>x[3]=='On Leave').length}</div>`;
 CLASSES.forEach(cl=>{if(c!='All'&&c!=cl)return;let r=a.filter(x=>x[1]==cl);if(!r.length)return;
 h+=`<div class="card"><b>Class ${cl}</b><br>`+r.map(x=>`${esc(x[2])}: ${esc(x[3])}`).join('<br>')+`</div>`;});
 return h+(a.length?'':'<div class="card red">Is date/class di koi attendance nahi lagi</div>');}
-function teacherAlert(){let hw=DATA.Homework||[],at=DATA.Attendance||[];
-let h='<h3>🚨 Ajj Kis Teacher Ne Kaam Nahi Kitta</h3>';
-users().filter(u=>u[0]=='teacher').forEach(t=>{
-let hwDone=hw.some(x=>x[1]==t[3]&&isToday(x[0]));let atDone=at.some(x=>x[4]==t[3]&&isToday(x[0]));
-h+=`<div class="card ${hwDone&&atDone?'green':'red'}"><b>${esc(t[3])}</b> (Incharge: ${esc(t[6])||'-'})<br>
-${atDone?'✅ Student Attendance Lagai':'❌ Student Attendance NAHI Lagai'}<br>
-${hwDone?'✅ Homework Ditta':'❌ Homework NAHI Ditta'}</div>`;});return h;}
+function teacherAlert(){let hw=DATA.Homework||[],at=DATA.Attendance||[];let h='<h3>🚨 Ajj Kis Teacher Ne Kaam Nahi Kitta</h3>';
+users().filter(u=>u[0]=='teacher').forEach(t=>{let a=hw.some(x=>x[1]==t[3]&&isToday(x[0]));let b=at.some(x=>x[4]==t[3]&&isToday(x[0]));
+h+=`<div class="card ${a&&b?'green':'red'}"><b>${esc(t[3])}</b> (Incharge: ${esc(t[6])||'-'})<br>${b?'✅ Attendance Lagai':'❌ Attendance NAHI Lagai'}<br>${a?'✅ Homework Ditta':'❌ Homework NAHI Ditta'}</div>`;});return h;}
 function staffSection(){let d=window._sd||today();let s=(DATA.StaffAttendance||[]).filter(x=>sameDate(x[0],d));
-return `<h3>👩‍🏫 Staff Attendance - Date-wise</h3><input type="date" id="sdDate" value="${d}">
-<button class="btn" onclick="window._sd=sdDate.value;renderDash()">🔍 Staff Attendance Dekho</button>`+
-(s.length?s.map(x=>`<div class="card">${esc(x[1])} (${esc(x[2])}) - <b>${esc(x[3])}</b><br><span class="small">${new Date(x[0]).toLocaleString()} | School to ${esc(x[5])}</span></div>`).join('')
-:'<div class="card red">Is date nu kise staff ne attendance nahi lagai</div>');}
-
-function renderDash(){dashTitle.innerText=CUR.name+' Dashboard';
-dashBack.style.display=CUR.role=='admin'?'inline-block':'none';
+return `<h3>👩‍🏫 Staff Attendance</h3><input type="date" id="sdDate" value="${d}">
+<button class="btn" onclick="window._sd=sdDate.value;renderDash()">🔍 Dekho</button>`+
+(s.length?s.map(x=>`<div class="card">${esc(x[1])} (${esc(x[2])}) - <b>${esc(x[3])}</b><br><span class="small">${new Date(x[0]).toLocaleString()} | ${esc(x[5])}</span></div>`).join('')
+:'<div class="card red">Is date nu kise ne attendance nahi lagai</div>');}
+const RC_SUB=['English','Punjabi','Hindi','Maths','Science/EVS','S.St.','Computer/AI','Phy. Edu','Art','G.K.','Agriculture','Rhymes/Oral Test'];
+const RC_COL=['FA 1','SA 1','FA 2','SA 2 Theory','Practical','CCE'];const RC_MAX=[50,100,50,80,10,10];
+const RC_SKILL=['Aesthetic skills','Creativity skills','Literary skills','Mathematical skills','Physical skills','Scientific skills','Social skills','Technical skills'];
+function rcGrade(p){return p>=91?'A1':p>=81?'A2':p>=71?'B1':p>=61?'B2':p>=51?'C1':p>=41?'C2':p>=33?'D':'E';}
+function rcSection(){let cls=window._rcCls||'LKG';let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
+let h=`<h3>🏆 Marksheet / Report Card Bharo</h3><p class="small">Eh sirf Principal, Vice Principal te Admin nu dikhda hai</p>
+<select id="rcCls">${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
+<button class="btn" onclick="window._rcCls=rcCls.value;renderDash()">📋 Is Class De Bache Kholo</button>
+<select id="rcStu">${stu.map(s=>`<option>${esc(s[3])}</option>`).join('')||'<option>Koi bacha nahi</option>'}</select>
+<input id="rcMother" placeholder="Mother Name"><input id="rcFather" placeholder="Father Name">
+<label>Date of Birth</label><input type="date" id="rcDob"><input id="rcSession" value="2026-27" placeholder="Session">
+<input id="rcHouse" placeholder="House"><input id="rcRoll" placeholder="Roll No">
+<h4>✏️ Kul Marks (Editable)</h4><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+${RC_COL.map((c,i)=>`<label class="small">${c}<input type="number" id="rcMax${i}" value="${RC_MAX[i]}" oninput="rcCalc()"></label>`).join('')}</div>`;
+RC_SUB.forEach((s,i)=>{h+=`<div class="card"><b>${i<6?'Group A':'Group B'} - ${s}</b>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+${RC_COL.map(c=>`<label class="small">${c}<input type="number" class="rcM" data-s="${i}" placeholder="0" oninput="rcCalc()"></label>`).join('')}
+</div><b>Total: <span id="rcTot${i}">0</span> | Grade: <span id="rcGr${i}">E</span></b></div>`;});
+h+=`<h4>🌟 360° Progress</h4>`+RC_SKILL.map((s,i)=>`<label class="small">${s}
+<select id="rcSk${i}"><option>Beginner</option><option>Proficient</option><option>Advanced</option></select></label>`).join('');
+h+=`<input id="rcAtt" placeholder="Attendance e.g. 180/200"><input id="rcPos" placeholder="Position e.g. 1st">
+<select id="rcResult"><option>Pass</option><option>Fail</option><option>Promoted</option></select>
+<div class="card green"><b>Marks Obtained: <span id="rcObt">0</span> / <span id="rcFull">3600</span><br>
+Percentage: <span id="rcPer">0</span>% | Overall Grade: <span id="rcOG">E</span></b></div>
+<button class="btn" onclick="saveReport('${cls}')">💾 Report Card Save Karo</button>`;
+let list=DATA.ReportCards||[];
+h+=`<h3>📄 Save Kite Report Cards (${list.length})</h3>`+(list.length?list.map((x,i)=>`<div class="card">
+<b>${esc(x[2])}</b> - Class ${esc(x[1])}<br><span class="small">${esc(x[0])}</span><br>
+<button class="btn" onclick="viewReport(${i})">👁️ Dekho / Print Karo</button></div>`).join(''):'<div class="card">Hale koi report card save nahi hoya</div>');
+return h;}
+function rcCalc(){let max=RC_COL.reduce((a,c,i)=>a+(+document.getElementById('rcMax'+i).value||0),0);let obt=0;
+RC_SUB.forEach((s,i)=>{let t=0;document.querySelectorAll('.rcM[data-s="'+i+'"]').forEach(x=>t+=+x.value||0);
+obt+=t;document.getElementById('rcTot'+i).innerText=t+' / '+max;
+document.getElementById('rcGr'+i).innerText=max?rcGrade(t/max*100):'E';});
+let full=max*RC_SUB.length,p=full?obt/full*100:0;
+rcObt.innerText=obt;rcFull.innerText=full;rcPer.innerText=p.toFixed(1);rcOG.innerText=rcGrade(p);return{obt,full,p};}
+function saveReport(cls){if(!rcStu.value||rcStu.value=='Koi bacha nahi')return alert('Pehla bacha select karo');
+let c=rcCalc();let marks=RC_SUB.map((s,i)=>{let a=[];
+document.querySelectorAll('.rcM[data-s="'+i+'"]').forEach(x=>a.push(+x.value||0));return a;});
+let obj={mother:rcMother.value,father:rcFather.value,dob:rcDob.value,session:rcSession.value,house:rcHouse.value,
+roll:rcRoll.value,cls:cls,name:rcStu.value,by:CUR.name,
+max:RC_COL.map((x,i)=>+document.getElementById('rcMax'+i).value||0),marks:marks,
+skills:RC_SKILL.map((s,i)=>document.getElementById('rcSk'+i).value),att:rcAtt.value,pos:rcPos.value,
+result:rcResult.value,obt:c.obt,full:c.full,per:c.p.toFixed(1),grade:rcGrade(c.p)};
+add('ReportCards',[new Date().toISOString(),cls,rcStu.value,JSON.stringify(obj)]);
+toast('✅ '+rcStu.value+' Da Report Card Save Ho Gaya');}
+function viewReport(i){let o;try{o=JSON.parse(DATA.ReportCards[i][3]);}catch(e){return alert('Data kharab hai');}
+let max=o.max.reduce((a,b)=>a+b,0);
+let rows=RC_SUB.map((s,j)=>{let t=o.marks[j].reduce((a,b)=>a+b,0);
+return `<tr><td>${s}</td>${o.marks[j].map(m=>`<td>${m}</td>`).join('')}<td><b>${t}</b></td><td><b>${rcGrade(max?t/max*100:0)}</b></td></tr>`;}).join('');
+let w=window.open('','_blank');w.document.write(`<html><head><title>Report Card</title>
+<style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:6px;text-align:center}td:first-child{text-align:left}</style></head><body>
+<h2 style="text-align:center">ROBIN MODEL HIGH SCHOOL, KHANNA</h2><h3 style="text-align:center">REPORT CARD - Session ${o.session}</h3>
+<p><b>Name:</b> ${o.name} &nbsp; <b>Class:</b> ${o.cls} &nbsp; <b>Roll No:</b> ${o.roll} &nbsp; <b>House:</b> ${o.house}<br>
+<b>Mother:</b> ${o.mother} &nbsp; <b>Father:</b> ${o.father} &nbsp; <b>DOB:</b> ${o.dob}</p>
+<table><tr><th>Subject</th>${RC_COL.map((c,j)=>`<th>${c}<br>(${o.max[j]})</th>`).join('')}<th>Total<br>(${max})</th><th>Grade</th></tr>${rows}</table>
+<h4>360° Progress</h4><table>${RC_SKILL.map((s,j)=>`<tr><td>${s}</td><td>${o.skills[j]}</td></tr>`).join('')}</table>
+<p><b>Marks Obtained:</b> ${o.obt} / ${o.full} &nbsp; <b>Percentage:</b> ${o.per}% &nbsp; <b>Overall Grade:</b> ${o.grade}<br>
+<b>Position:</b> ${o.pos} &nbsp; <b>Attendance:</b> ${o.att} &nbsp; <b>Result:</b> ${o.result}</p>
+<br><p>Class Teacher Sign __________ &nbsp;&nbsp; Principal Sign __________</p>
+<button onclick="print()">🖨️ Print</button></body></html>`);w.document.close();}
+function renderDash(){dashTitle.innerText=CUR.name+' Dashboard';dashBack.style.display=CUR.role=='admin'?'inline-block':'none';
 let hw=DATA.Homework||[],rep=DATA.Replies||[],adm=DATA.Admissions||[],jobs=DATA.Jobs||[],fees=DATA.Fees||[],fn=DATA.FeeNotice||[];
 let canDel=['principal','vice','admin'].includes(CUR.role);let h='';
-if(['teacher','vice','principal'].includes(CUR.role))
-h+=`<h3>📍 Meri Attendance (Sirf School Vich)</h3>
-<button class="btn" onclick="staffAtt('Arrival')">🟢 Arrival Lagao</button>
-<button class="btn btn2" onclick="staffAtt('Departure')">🔴 Departure Bharo</button>`;
+if(['teacher','vice','principal'].includes(CUR.role))h+=`<h3>📍 Meri Attendance (Sirf School Vich)</h3>
+<button class="btn" onclick="staffAtt('Arrival')">🟢 Arrival Lagao</button><button class="btn btn2" onclick="staffAtt('Departure')">🔴 Departure Bharo</button>`;
 if(['admin','principal','vice'].includes(CUR.role))h+=attSection()+teacherAlert();
 if(['admin','principal'].includes(CUR.role))h+=staffSection();
+if(['principal','vice','admin'].includes(CUR.role))h+=rcSection();
 if(CUR.role=='admin'){
- h+=`<div class="card green">📍 School Location Set Hai: ${SCHOOL.lat}, ${SCHOOL.lng} (${SCHOOL.rad} meter)<br>
- <a href="https://maps.app.goo.gl/FHNnePhWSjuSKFtm9" target="_blank">Maps te dekho</a></div>`;
- h+=`<h3>🗂️ Sab De Panel - Admin Tab</h3>`+['principal','vice','teacher','student','accountant'].map(r=>{
- let list=users().filter(u=>u[0]==r);
- return `<div class="card"><b>${r.toUpperCase()} Panel (${list.length})</b><br>`+
- list.map(u=>`${esc(u[3])} | ID: ${esc(u[1])} | PW: ${esc(u[2])} ${u[4]?'| Class '+esc(u[4]):''} ${u[6]?'| Incharge '+esc(u[6]):''}`).join('<br>')+'</div>';}).join('');
- h+=`<h3>🔐 Sab Users</h3>`+users().map((u,i)=>`<div class="card"><b>${esc(u[3])}</b> (${esc(u[0])})<br>ID: ${esc(u[1])} | Password: <b>${esc(u[2])}</b>
- <input id="pw${i}" placeholder="Nava Password"><button class="btn" onclick="updatePw(${i})">Password Update</button></div>`).join('');
+ h+=`<div class="card green">📍 School Location: ${SCHOOL.lat}, ${SCHOOL.lng} (${SCHOOL.rad}m)</div>`;
+ h+=`<h3>🗂️ Sab De Panel</h3>`+['principal','vice','teacher','student','accountant'].map(r=>{let l=users().filter(u=>u[0]==r);
+ return `<div class="card"><b>${r.toUpperCase()} (${l.length})</b><br>`+l.map(u=>`${esc(u[3])} | ${esc(u[1])} | PW: ${esc(u[2])} ${u[4]?'| '+esc(u[4]):''}`).join('<br>')+'</div>';}).join('');
  h+=`<h3>➕ Nava User</h3><select id="nuRole"><option>teacher</option><option>student</option><option>principal</option><option>vice</option><option>accountant</option><option>admin</option></select>
  <input id="nuId" placeholder="ID"><input id="nuPw" placeholder="Password"><input id="nuName" placeholder="Naam">
- <select id="nuCls"><option value="">Class (Student layi)</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
- <input id="nuSub" placeholder="Subjects: Maths,Punjabi"><input id="nuInc" placeholder="Incharge Class e.g. 5th">
+ <select id="nuCls"><option value="">Class</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
+ <input id="nuSub" placeholder="Subjects"><input id="nuInc" placeholder="Incharge Class">
  <button class="btn" onclick="addUser()">User Add Karo</button>`;
  h+=`<h3>🖼️ Picture / Social</h3><input id="setPic" placeholder="Picture link"><button class="btn" onclick="saveSetting('picture','setPic')">Picture Add</button>
  <input id="setSoc" placeholder="Social link"><button class="btn" onclick="saveSetting('social','setSoc')">Social Update</button>`;
- h+=`<h3>🗑️ Deleted History</h3>`+((DATA.Deleted||[]).slice().reverse().map(x=>`<div class="card">${esc(x[1])} ne ${esc(x[2])} delete kitta<br><span class="small">${esc(x[3])}</span></div>`).join('')||'Koi nahi');
-}
+ h+=`<h3>🗑️ Deleted History</h3>`+((DATA.Deleted||[]).slice().reverse().map(x=>`<div class="card">${esc(x[1])} ne ${esc(x[2])} delete kitta</div>`).join('')||'Koi nahi');}
 if(['principal','vice'].includes(CUR.role)){
  h+=`<h3>🎯 Teacher Nu Allot Karo</h3>`+users().map((u,i)=>u[0]=='teacher'?`<div class="card"><b>${esc(u[3])}</b>
- <input id="sub${i}" value="${esc(u[5])}" placeholder="Subjects"><input id="inc${i}" value="${esc(u[6])}" placeholder="Incharge Class">
+ <input id="sub${i}" value="${esc(u[5])}"><input id="inc${i}" value="${esc(u[6])}">
  <button class="btn" onclick="allot(${i})">Allot Karo</button></div>`:'').join('');
- h+=`<h3>📚 Class Homework Check</h3><select id="chkCls">${CLASSES.map(c=>`<option ${window._chk==c?'selected':''}>${c}</option>`).join('')}</select>
+ h+=`<h3>📚 Homework Check</h3><select id="chkCls">${CLASSES.map(c=>`<option ${window._chk==c?'selected':''}>${c}</option>`).join('')}</select>
  <button class="btn" onclick="window._chk=chkCls.value;renderDash()">Check Karo</button>`;
- let th=hw.filter(x=>x[3]==(window._chk||'5th')&&isToday(x[0]));
- h+=SUBJECTS.map(s=>{let f=th.find(x=>x[2]==s);return `<div class="card ${f?'green':'red'}">${s}: ${f?'✅ '+esc(f[1]):'❌ Nahi ditta'}</div>`;}).join('');
-}
-if(CUR.role=='principal'){
- h+=`<h3>✏️ Attendance Correct</h3>`+(DATA.Attendance||[]).map((x,i)=>isToday(x[0])?`<div class="card">${esc(x[1])} - ${esc(x[2])} - ${esc(x[3])}
- <select id="att${i}"><option>Present</option><option>Absent</option><option>On Leave</option></select>
- <button class="btn" onclick="fixAtt(${i})">Update</button></div>`:'').join('');
-}
+ let th=hw.filter(x=>x[3]==(window._chk||'LKG')&&isToday(x[0]));
+ h+=SUBJECTS.map(s=>{let f=th.find(x=>x[2]==s);return `<div class="card ${f?'green':'red'}">${s}: ${f?'✅ '+esc(f[1]):'❌ Nahi ditta'}</div>`;}).join('');}
+if(CUR.role=='principal')h+=`<h3>✏️ Attendance Correct</h3>`+(DATA.Attendance||[]).map((x,i)=>isToday(x[0])?`<div class="card">${esc(x[1])} - ${esc(x[2])} - ${esc(x[3])}
+<select id="att${i}"><option>Present</option><option>Absent</option><option>On Leave</option></select>
+<button class="btn" onclick="fixAtt(${i})">Update</button></div>`:'').join('');
 if(['teacher','principal','vice','admin'].includes(CUR.role)){
  let subs=CUR.role=='teacher'&&CUR.subjects?String(CUR.subjects).split(','):SUBJECTS;
  h+=`<h3>📚 Homework Pao</h3><select id="hwCls">${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
  <select id="hwSub">${subs.map(s=>`<option>${s.trim()}</option>`).join('')}</select>
  <textarea id="hwText" placeholder="Homework likho"></textarea><button class="btn" onclick="postHomework()">Post Homework</button>
  <h3>📅 Homework History</h3><input type="date" id="hwDate" value="${window._hd||today()}">
- <button class="btn" onclick="window._hd=hwDate.value;renderDash()">History Dekho</button>`;
-}
-if(CUR.role=='teacher'){
- let cls=window._tcls||CUR.incharge||'5th';
- let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
- h+=`<h3>✅ Students Attendance Lagao</h3>
- <select id="tCls">${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
- <button class="btn" onclick="window._tcls=tCls.value;renderDash()">📋 Is Class Di List Kholо</button>
- <p><b>Class ${cls} - Kul Bache: ${stu.length}</b><br><span class="small">Har bache sahmne ik choose karo, fer Submit dabao</span></p>`;
+ <button class="btn" onclick="window._hd=hwDate.value;renderDash()">History Dekho</button>`;}
+if(CUR.role=='teacher'){let cls=window._tcls||CUR.incharge||'LKG';let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
+ h+=`<h3>✅ Students Attendance Lagao</h3><select id="tCls">${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
+ <button class="btn" onclick="window._tcls=tCls.value;renderDash()">📋 Is Class Di List Kholo</button>
+ <p><b>Class ${cls} - Kul Bache: ${stu.length}</b></p>`;
  h+=stu.length?stu.map((s,i)=>`<div class="card attRow"><span><b>${i+1}. ${esc(s[3])}</b><br><span class="small">${esc(s[1])}</span></span>
  <span><label><input type="radio" name="st${i}" value="Present" checked> Present</label>
  <label><input type="radio" name="st${i}" value="On Leave"> Leave</label>
  <label><input type="radio" name="st${i}" value="Absent"> Absent</label></span></div>`).join('')+
  `<button class="btn" onclick="saveAtt('${cls}')">✅ Submit Attendance</button>`
- :'<div class="card red">Is class vich koi student add nahi hoya. Admin nu kaho student add kare</div>';
-}
-if(CUR.role=='student'){
- let my=hw.filter(x=>x[3]==CUR.cls);
- h+=`<h3>📚 Meri Class (${esc(CUR.cls)}) Da Homework</h3>`+(my.length?my.slice().reverse().map(x=>`<div class="card"><b>${esc(x[2])}</b><br>${esc(x[4])}<br><span class="small">${esc(x[1])}</span></div>`).join(''):'Koi homework nahi');
+ :'<div class="card red">Is class vich koi student nahi</div>';}
+if(CUR.role=='student'){let my=hw.filter(x=>x[3]==CUR.cls);
+ h+=`<h3>📚 Meri Class (${esc(CUR.cls)}) Da Homework</h3>`+(my.length?my.slice().reverse().map(x=>`<div class="card"><b>${esc(x[2])}</b><br>${esc(x[4])}</div>`).join(''):'Koi homework nahi');
  h+=`<h3>✍️ Remarks</h3><label><input type="radio" name="done" value="Done" style="width:auto"> ✅ Done</label><br>
  <label><input type="radio" name="done" value="Not Done" style="width:auto"> ❌ Not Done</label>
- <input id="repText" placeholder="Reply likho"><button class="btn" onclick="postReply()">Send Reply</button>`;
- let myFee=fn.filter(x=>x[5]=='Approved'&&(x[1]==CUR.cls||x[2]==CUR.id||x[2]==CUR.name));
- h+=`<h3>💰 Mera Fee Notice</h3>`+(myFee.map(x=>`<div class="card">Rs.${esc(x[3])} - ${esc(x[4])}</div>`).join('')||'Koi nahi');
-}
-if(CUR.role!='student'){
- let list=hw.map((x,i)=>({x,i})).filter(o=>!window._hd||sameDate(o.x[0],window._hd));
- h+=`<h3>📚 Homework (${list.length})</h3>`+list.slice().reverse().map(o=>`<div class="card"><b>${esc(o.x[2])} - Class ${esc(o.x[3])}</b><br>${esc(o.x[4])}<br><span class="small">By ${esc(o.x[1])}</span>
+ <input id="repText" placeholder="Reply"><button class="btn" onclick="postReply()">Send Reply</button>`;
+ let mf=fn.filter(x=>x[5]=='Approved'&&(x[1]==CUR.cls||x[2]==CUR.id||x[2]==CUR.name));
+ h+=`<h3>💰 Mera Fee Notice</h3>`+(mf.map(x=>`<div class="card">Rs.${esc(x[3])} - ${esc(x[4])}</div>`).join('')||'Koi nahi');}
+if(CUR.role!='student'){let list=hw.map((x,i)=>({x,i})).filter(o=>!window._hd||sameDate(o.x[0],window._hd));
+ h+=`<h3>📚 Homework (${list.length})</h3>`+list.slice().reverse().map(o=>`<div class="card"><b>${esc(o.x[2])} - ${esc(o.x[3])}</b><br>${esc(o.x[4])}
  ${CUR.role=='admin'?`<button class="btn" onclick="delRow('Homework',${o.i})">🗑️ Delete</button>`:''}</div>`).join('');
- h+=`<h3>💬 Student Replies (${rep.length})</h3>`+rep.map((x,i)=>({x,i})).slice().reverse().map(o=>`<div class="card">${esc(o.x[1])}: ${esc(o.x[2])} <b>${esc(o.x[3]||'')}</b>
- ${canDel?`<button class="btn" onclick="delRow('Replies',${o.i})">🗑️ Delete</button>`:''}</div>`).join('');
-}
-if(CUR.role=='accountant'){
- h+=`<h3>🧾 Fee Notice</h3><select id="fnCls">${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
- <input id="fnStu" placeholder="Student ID/Naam"><input id="fnAmt" placeholder="Amount">
- <textarea id="fnText" placeholder="Fee notice"></textarea><button class="btn" onclick="postFeeNotice()">Approval Layi Bhejo</button>`;
-}
-if(['vice','principal','admin','accountant'].includes(CUR.role)){
- h+=`<h3>💰 Fee Notices</h3>`+fn.map((x,i)=>`<div class="card">Class ${esc(x[1])} ${esc(x[2])} Rs.${esc(x[3])}<br>${esc(x[4])}<br>Status: <b>${esc(x[5])}</b>
+ h+=`<h3>💬 Replies (${rep.length})</h3>`+rep.map((x,i)=>({x,i})).slice().reverse().map(o=>`<div class="card">${esc(o.x[1])}: ${esc(o.x[2])} <b>${esc(o.x[3]||'')}</b>
+ ${canDel?`<button class="btn" onclick="delRow('Replies',${o.i})">🗑️ Delete</button>`:''}</div>`).join('');}
+if(CUR.role=='accountant')h+=`<h3>🧾 Fee Notice</h3><select id="fnCls">${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
+<input id="fnStu" placeholder="Student"><input id="fnAmt" placeholder="Amount"><textarea id="fnText" placeholder="Notice"></textarea>
+<button class="btn" onclick="postFeeNotice()">Approval Layi Bhejo</button>`;
+if(['vice','principal','admin','accountant'].includes(CUR.role))
+ h+=`<h3>💰 Fee Notices</h3>`+fn.map((x,i)=>`<div class="card">${esc(x[1])} ${esc(x[2])} Rs.${esc(x[3])}<br>${esc(x[4])}<br>Status: <b>${esc(x[5])}</b>
  ${CUR.role=='vice'&&x[5]=='PendingVice'?`<button class="btn" onclick="feeStatus(${i},'PendingPrincipal')">✅ Vice Approve</button>`:''}
  ${CUR.role=='principal'&&x[5]=='PendingPrincipal'?`<button class="btn" onclick="feeStatus(${i},'Approved')">✅ Principal Approve</button>`:''}</div>`).join('');
-}
-if(['accountant','principal','admin'].includes(CUR.role)){
- h+=`<h3>🧾 Fee Entry</h3><input id="feeName" placeholder="Student Naam"><input id="feeCls" placeholder="Class"><input id="feeAmt" placeholder="Amount">
+if(['accountant','principal','admin'].includes(CUR.role))
+ h+=`<h3>🧾 Fee Entry</h3><input id="feeName" placeholder="Naam"><input id="feeCls" placeholder="Class"><input id="feeAmt" placeholder="Amount">
  <button class="btn" onclick="postFee()">Save Fee</button>`+fees.slice().reverse().map(f=>`<div class="card">${esc(f[1])} - ${esc(f[2])} - Rs.${esc(f[3])}</div>`).join('');
-}
-if(['admin','principal'].includes(CUR.role)){
+if(['admin','principal'].includes(CUR.role))
  h+=`<h3>📢 Notice Pao</h3><input id="ntText" placeholder="Notice"><button class="btn" onclick="postNotice()">Post Notice</button>
  <h3>👥 Admissions (${adm.length})</h3>`+adm.slice().reverse().map(a=>`<div class="card">${esc(a[1])} - ${esc(a[3])} - ${esc(a[2])}</div>`).join('')+
  `<h3>💼 Job Applications (${jobs.length})</h3>`+(jobs.length?jobs.slice().reverse().map(j=>`<div class="card"><b>${esc(j[1])}</b> - ${esc(j[3])} - ${esc(j[2])}<br>${esc(j[4]||'')}<br>${j[5]&&String(j[5]).startsWith('http')?`<a href="${j[5]}" target="_blank">📄 Resume Dekho</a>`:esc(j[5]||'')}</div>`).join(''):'Koi nahi');
-}
 dashBody.innerHTML=h;}
-
-async function delRow(type,i){if(!confirm('Delete karna hai?'))return;send({action:'deleteRow',type:type,row:i,by:CUR.name});}
-async function updatePw(i){let v=document.getElementById('pw'+i).value;if(!v)return alert('Nava password likho');
-let u=users()[i].slice();u[2]=v;
-if((DATA.Users||[]).length)send({action:'updateRow',type:'Users',row:i,values:u});
-else{for(let x of DEF)add('Users',x==users()[i]?u:x);}}
+async function delRow(t,i){if(!confirm('Delete?'))return;send({action:'deleteRow',type:t,row:i,by:CUR.name});}
 function addUser(){add('Users',[nuRole.value,nuId.value.toLowerCase(),nuPw.value,nuName.value,nuCls.value,nuSub.value,nuInc.value]);}
 async function allot(i){let u=users()[i].slice();u[5]=document.getElementById('sub'+i).value;u[6]=document.getElementById('inc'+i).value;
-send({action:'updateRow',type:'Users',row:i,values:u});}
+let si=(DATA.Users||[]).findIndex(x=>String(x[1]).toLowerCase()==String(u[1]).toLowerCase());
+if(si>=0)send({action:'updateRow',type:'Users',row:si,values:u});else add('Users',u);}
 async function fixAtt(i){send({action:'updateCell',type:'Attendance',row:i,col:3,value:document.getElementById('att'+i).value});}
 function saveSetting(k,id){add('Settings',[k,document.getElementById(id).value]);}
-function postHomework(){if(!hwText.value)return alert('Homework likho');
-add('Homework',[new Date().toISOString(),CUR.name,hwSub.value,hwCls.value,hwText.value]);hwText.value='';}
-function postReply(){let d=document.querySelector('input[name=done]:checked');
-if(!d)return alert('⚠️ Pehla Done ya Not Done select karo');
+function postHomework(){if(!hwText.value)return alert('Homework likho');add('Homework',[new Date().toISOString(),CUR.name,hwSub.value,hwCls.value,hwText.value]);hwText.value='';}
+function postReply(){let d=document.querySelector('input[name=done]:checked');if(!d)return alert('Done / Not Done select karo');
 add('Replies',[new Date().toISOString(),CUR.name,repText.value,d.value,CUR.cls]);repText.value='';}
 function saveAtt(cls){let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
-stu.forEach((s,i)=>{let v=document.querySelector('input[name=st'+i+']:checked').value;
-add('Attendance',[new Date().toISOString(),cls,s[3],v,CUR.name]);});
+stu.forEach((s,i)=>add('Attendance',[new Date().toISOString(),cls,s[3],document.querySelector('input[name=st'+i+']:checked').value,CUR.name]));
 toast('✅ '+stu.length+' Bacheyan Di Attendance Save Ho Gayi');}
 function postFeeNotice(){add('FeeNotice',[new Date().toISOString(),fnCls.value,fnStu.value,fnAmt.value,fnText.value,'PendingVice',CUR.name]);}
 async function feeStatus(i,s){send({action:'updateCell',type:'FeeNotice',row:i,col:5,value:s});}
 function postNotice(){add('Notices',[new Date().toISOString(),ntText.value]);ntText.value='';}
 function postFee(){add('Fees',[new Date().toISOString(),feeName.value,feeCls.value,feeAmt.value]);}
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;installBtn.style.display='inline-block';});
-async function installApp(){if(deferred)deferred.prompt();else alert('Chrome menu ⋮ > Install app');}
+async function installApp(){if(deferred)deferred.prompt();else alert('Chrome menu > Install app');}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 loadAll();
 const APP=new URLSearchParams(location.search).get('app');
