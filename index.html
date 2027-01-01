@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robin Model High School Khanna</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b2a5b"><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f4f6fb}header{background:#0b2a5b;color:#fff;padding:14px;text-align:center}.btn{background:#ffc107;border:none;padding:12px 18px;border-radius:30px;font-weight:800;margin:5px;cursor:pointer;width:90%;max-width:320px}.btn2{background:#0b2a5b;color:#fff}.box{background:#fff;margin:14px;padding:16px;border-radius:12px}input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}.page{display:none}.page.show{display:block}.card{border:1px solid #eee;padding:10px;border-radius:10px;margin:8px 0;background:#f9faff}.small{font-size:13px;color:#555}</style></head><body>
 <header><h1>ROBIN MODEL HIGH SCHOOL<br><span style="color:#ffc107">KHANNA</span></h1><small>ESTD. 1972 • PSEB Mohali • Pre Nursery to 10th</small><div id="who" style="margin-top:6px;font-size:13px"></div></header>
 <div style="background:#d60000;color:#fff;text-align:center;padding:12px;font-weight:800">🎉 No Admission Fee for First 51 Students! Session 2027-28</div>
-<div style="text-align:center;padding:10px">
+<div id="menu" style="text-align:center;padding:10px">
 <button class="btn" data-apps="student" onclick="go('admission')">📝 Apply For Admission</button><br>
 <button class="btn" data-apps="student" onclick="go('job')">💼 Job Application</button><br>
 <button class="btn" data-apps="office" onclick="go('principal')">👨‍💼 Principal Login</button><br>
@@ -12,6 +12,7 @@
 <button class="btn" data-apps="office" onclick="go('admin')">🔐 Admin Login</button><br>
 <button class="btn" onclick="go('home')">🏠 Home</button>
 </div>
+<div id="backBtn" style="text-align:center;display:none"><button class="btn btn2" onclick="go('home')">⬅️ Vaapis Home</button></div>
 <div id="home" class="page show"><div class="box"><h2>📢 Notice Board</h2><div id="noticeList">Loading...</div><h2>💰 Fee Notice</h2><p>Fee time te jama karvao. Jaankari layi office ch sampark karo.</p></div></div>
 <div id="admission" class="page"><div class="box"><h2>📝 Admission Form</h2><input id="aName" placeholder="Bache da Naam"><input id="aPhone" placeholder="Parent Phone"><select id="aClass"><option>Pre Nursery</option><option>1st</option><option>5th</option><option>10th</option></select><button class="btn" onclick="saveAdmission()">Submit Admission Form</button><div id="aMsg"></div></div></div>
 <div id="job" class="page"><div class="box"><h2>💼 Job Application</h2><input id="jName" placeholder="Apna Naam"><input id="jPhone" placeholder="Phone"><select id="jPost"><option>Teacher</option><option>Helper</option><option>Driver</option></select><textarea id="jExp" placeholder="Experience"></textarea><button class="btn" onclick="saveJob()">Submit Job Application</button><div id="jMsg"></div></div></div>
@@ -24,10 +25,10 @@
 <div id="dash" class="page"><div class="box"><h2 id="dashTitle">Dashboard</h2><div id="dashBody">Loading data from Sheet...</div><button class="btn" onclick="loadAll(true)">🔄 Refresh Data</button><button class="btn btn2" onclick="logout()">Logout</button></div></div>
 <div style="background:#0b2a5b;color:#fff;text-align:center;padding:16px">© 2026 Robin Model High School Khanna</div>
 <script>
-const SHEET_URL="https://script.google.com/macros/s/AKfycby6hwxwnL7cyTHcwXF3Aors9mDtYUpI1Ck0jGoIY3fzPMDZWA_UHwSbBqLSfNyxZexH/exec";
+const SHEET_URL="https://script.google.com/macros/s/AKfycbxihzolcTDGs9U9eTIIe64gf6LEH4sKoo3I21BCVk-gnVIeXIEog4aIh3N7f_Dd4kCs5A/exec";
 let DATA={Homework:[],Replies:[],Admissions:[],Fees:[],Notices:[],Jobs:[]};let CUR=null;
 const USERS={principal:{id:'principal',pw:'1234',name:'Principal'},vice:{id:'vice',pw:'1234',name:'Vice Principal'},admin:{id:'admin',pw:'1234',name:'Admin'},teacher:{id:'teacher',pw:'1234',name:'Teacher'},student:{id:'student',pw:'1234',name:'Student'},accountant:{id:'accountant',pw:'1234',name:'Accountant'}};
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');document.getElementById('menu').style.display=(id=='home'?'block':'none');document.getElementById('backBtn').style.display=(id=='home'?'none':'block');window.scrollTo(0,0);}
 async function send(data){await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});}
 async function loadAll(refresh){try{let r=await fetch(SHEET_URL);DATA=await r.json();}catch(e){}renderHome();if(CUR)renderDash();if(refresh)alert('✅ Data Refresh Ho Gaya');}
 function renderHome(){let n=DATA.Notices||[];document.getElementById('noticeList').innerHTML=n.length?n.slice().reverse().map(x=>`<div class="card">${x[1]}<br><span class="small">${x[0]}</span></div>`).join(''):'<p>Admissions Open 2027-28 - Pre Nursery to 10th. No Admission Fee for First 51 Students.</p>';}
