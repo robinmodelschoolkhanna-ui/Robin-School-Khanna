@@ -22,7 +22,7 @@ input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd
 <button class="btn" data-apps="student" onclick="go('loginPage');setRole('student')">🎓 Student Login</button><br>
 <button class="btn" data-apps="office" onclick="go('loginPage');setRole('accountant')">🧾 Accountant / Clerk Login</button><br>
 <button class="btn" data-apps="office" onclick="go('loginPage');setRole('admin')">🔐 Admin Login</button><br>
-<button class="btn" onclick="go('home')">🏠 Home</button></div>
+<button class="btn" data-apps="home" onclick="go('home')">🏠 Home</button></div>
 <div id="backBtn" style="text-align:center;display:none"><button class="btn btn2" onclick="backTab()">⬅️ Vaapis</button></div>
 <div id="home" class="page show"><div class="box"><div id="picBox"></div><h2>📢 Notice Board</h2><div id="noticeList">Loading...</div>
 <h2>💰 Fee Notice</h2><div id="feeHome"></div>
@@ -74,10 +74,15 @@ let dup=seen[first]>1?seen[first]:'';let code=cls=='Nursery'?'nur':cls.toLowerCa
 let id=cls=='LKG'?first+dup+'123':(['8th','9th','10th'].includes(cls)?first+dup+code+'123':first+dup+'_'+code+'123');
 DEF.push(['student',id,'1234',name,cls,'','']);});});
 aClass.innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join('');
-function users(){let u=(DATA.Users||[]).filter(r=>r[0]&&r[0]!='role');let ids=u.map(x=>String(x[1]).toLowerCase());
+function rawUsers(){let u=(DATA.Users||[]).filter(r=>r[0]&&r[0]!='role');let ids=u.map(x=>String(x[1]).toLowerCase());
 return DEF.filter(d=>!ids.includes(String(d[1]).toLowerCase())).concat(u);}
+function users(){return rawUsers().filter(u=>u[7]!='Left');}
+async function upsertUser(u){let si=(DATA.Users||[]).findIndex(x=>String(x[1]).toLowerCase()==String(u[1]).toLowerCase());
+if(si>=0)await send({action:'updateRow',type:'Users',row:si,values:u});else add('Users',u);}
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');
-menu.style.display=id=='home'?'block':'none';backBtn.style.display=(id=='home'||id=='dash')?'none':'block';
+let a=new URLSearchParams(location.search).get('app');
+menu.style.display=(id=='home'&&a!='student'&&a!='teacher')?'block':'none';
+backBtn.style.display=(id=='home'||id=='dash'||a=='student'||a=='teacher')?'none':'block';
 dashBack.style.display=(CUR&&CUR.role=='admin')?'inline-block':'none';
 if(HISTORY[HISTORY.length-1]!=id)HISTORY.push(id);window.scrollTo(0,0);}
 function backTab(){if(CUR&&CUR.role!='admin')return;HISTORY.pop();let p=HISTORY[HISTORY.length-1]||'home';if(p=='dash'&&!CUR)p='home';go(p);}
@@ -104,7 +109,10 @@ let u=users().find(x=>x[0]==ROLE&&String(x[1]).toLowerCase()==id&&String(x[2])==
 if(!u)return alert('❌ Galat ID / Password');
 CUR={role:u[0],id:u[1],pw:u[2],name:u[3],cls:u[4],subjects:u[5],incharge:u[6]};
 who.innerText='Logged in: '+CUR.name+' ('+CUR.role+')';go('dash');loadAll();}
-function logout(){CUR=null;who.innerText='';HISTORY=['home'];go('home');}
+function logout(){CUR=null;who.innerText='';HISTORY=['home'];
+let a=new URLSearchParams(location.search).get('app');
+if(a=='student'||a=='teacher'){go('loginPage');setRole(a);}
+else go('home');}
 function saveAdmission(){if(!aName.value)return alert('Naam likho');add('Admissions',[new Date().toISOString(),aName.value,aPhone.value,aClass.value]);aName.value='';aPhone.value='';}
 function saveJob(){if(!jName.value)return alert('Naam likho');if(!jQual.value)return alert('Qualification likho');
 let f=jResume.files[0];if(!f){add('Jobs',[new Date().toISOString(),jName.value,jPhone.value,jPost.value,jExp.value+' | Qualification: '+jQual.value,'Resume nahi paya']);return;}
@@ -239,10 +247,10 @@ h+=`<div class="card red"><b>Class: ${cl}</b><br><b>Number of Absent Students: $
 <b>Name of Absent Student:</b><br>${r.map(x=>esc(x[2])+' ('+new Date(x[0]).toLocaleDateString()+')').join('<br>')}</div>`;});
 return h+(a.length?'':'<div class="card green">Is time vich koi absent nahi</div>');}
 function allotSection(){let cls=window._alCls||'LKG';
-let h=`<h3>🎯 Teacher Nu Allot Karo</h3><label><b>1. Class Choose Karo</b></label>
+let h=`<h3>🎯 Teacher Nu Allot Karo (Sirf Vice Principal)</h3><label><b>1. Class Choose Karo</b></label>
 <select id="alCls" onchange="window._alCls=this.value;renderDash()">
 ${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
-<p class="small">Har teacher de thalle is class de subjects tick karo. Ik teacher nu ik to wadh subject, te iko class de wadh subject vi allot ho sakde ne. Fer hor class choose karke hor allot karo, purane nahi udange.</p>`;
+<p class="small">Subject tick/untick karke Allot Karo dabao, alloted subject change ho javega. Ik teacher nu ik to wadh subject, te iko class de wadh subject vi allot ho sakde ne.</p>`;
 users().forEach((u,i)=>{if(u[0]!='teacher')return;
 h+=`<div class="card"><b>${esc(u[3])}</b><br><span class="small">Hun allot: ${esc(u[5])||'Kuch nahi'} | Incharge: ${esc(u[6])||'-'}</span>
 <p><b>Class ${cls} De Subjects:</b></p>
@@ -250,17 +258,38 @@ ${SUBJECTS.map(s=>`<label style="display:block"><input type="checkbox" class="al
 <label><b>Class Incharge Allot Karo</b></label>
 <select id="alInc${i}"><option value="">Koi Nahi</option>
 ${CLASSES.map(c=>`<option ${u[6]==c?'selected':''}>${c}</option>`).join('')}</select>
-<button class="btn" onclick="saveAllot(${i},'${cls}')">✅ Allot Karo</button></div>`;});
+<button class="btn" onclick="saveAllot(${i},'${cls}')">✅ Allot / Change Karo</button></div>`;});
 return h;}
-async function saveAllot(i,cls){let u=users()[i].slice();
+async function saveAllot(i,cls){let u=users()[i].slice();while(u.length<8)u.push('');
 let old=String(u[5]||'').split(',').map(s=>s.trim()).filter(s=>s&&!s.startsWith(cls+':'));
 let nw=[...document.querySelectorAll('.alSub'+i+':checked')].map(x=>cls+':'+x.value);
 u[5]=old.concat(nw).join(',');u[6]=document.getElementById('alInc'+i).value;
-let si=(DATA.Users||[]).findIndex(x=>String(x[1]).toLowerCase()==String(u[1]).toLowerCase());
-if(si>=0)send({action:'updateRow',type:'Users',row:si,values:u});else add('Users',u);
-toast('✅ '+u[3]+' nu allot ho gaya');}
+await upsertUser(u);toast('✅ '+u[3]+' da allot change ho gaya');}
 function mySubjects(){return [...new Set(String(CUR.subjects||'').split(',')
 .map(s=>s.includes(':')?s.split(':')[1].trim():s.trim()).filter(Boolean))];}
+function passwordSection(){return `<h3>🔑 Mera Password Badlo</h3>
+<input id="pwOld" type="password" placeholder="Purana Password">
+<input id="pwNew" type="password" placeholder="Nava Password">
+<input id="pwNew2" type="password" placeholder="Nava Password Dubara Likho">
+<button class="btn" onclick="changePassword()">✅ Password Update Karo</button>`;}
+async function changePassword(){if(pwOld.value!=String(CUR.pw))return alert('❌ Purana password galat hai');
+if(!pwNew.value)return alert('Nava password likho');
+if(pwNew.value!=pwNew2.value)return alert('❌ Dono nave password iko jehe nahi');
+let u=rawUsers().find(x=>String(x[1]).toLowerCase()==String(CUR.id).toLowerCase()).slice();
+while(u.length<8)u.push('');u[2]=pwNew.value;CUR.pw=pwNew.value;
+await upsertUser(u);toast('✅ Password badal gaya, Admin nu vi nava dikhega');}
+function leftSection(){let list=rawUsers().filter(u=>['teacher','student'].includes(u[0]));
+let left=list.filter(u=>u[7]=='Left');
+return `<h3>🚪 Teacher / Student Left Karo</h3>
+<select id="leftUser">${list.filter(u=>u[7]!='Left').map(u=>`<option value="${esc(u[1])}">${u[0].toUpperCase()} - ${esc(u[3])} ${u[4]?'('+esc(u[4])+')':''}</option>`).join('')}</select>
+<button class="btn btn2" onclick="markLeft(true)">🚪 Left Karo</button>
+<h3>🚪 Left Kite (${left.length})</h3>`+(left.length?left.map(u=>`<div class="card red"><b>${esc(u[3])}</b> (${u[0]} ${esc(u[4]||'')})
+<button class="btn" onclick="markLeft(false,'${esc(u[1])}')">↩️ Vaapis Lao</button></div>`).join(''):'Koi left nahi');}
+async function markLeft(isLeft,id){id=id||leftUser.value;
+let u=rawUsers().find(x=>String(x[1]).toLowerCase()==String(id).toLowerCase());if(!u)return;
+if(isLeft&&!confirm(u[3]+' nu Left karna hai? Oh login nahi kar sakega'))return;
+u=u.slice();while(u.length<8)u.push('');u[7]=isLeft?'Left':'';
+await upsertUser(u);toast(isLeft?'🚪 '+u[3]+' Left ho gaya':'✅ '+u[3]+' vaapis aa gaya');}
 const RC_SUB=['English','Punjabi','Hindi','Maths','Science/EVS','S.St.','Computer/AI','Phy. Edu','Art','G.K.','Agriculture','Rhymes/Oral Test'];
 const RC_COL=['FA 1','SA 1','FA 2','SA 2 Theory','Practical','CCE'];const RC_MAX=[50,100,50,80,10,10];
 const RC_SKILL=['Aesthetic skills','Creativity skills','Literary skills','Mathematical skills','Physical skills','Scientific skills','Social skills','Technical skills'];
@@ -289,7 +318,8 @@ Percentage: <span id="rcPer">0</span>% | Overall Grade: <span id="rcOG">E</span>
 let list=DATA.ReportCards||[];
 h+=`<h3>📄 Save Kite Report Cards (${list.length})</h3>`+(list.length?list.map((x,i)=>`<div class="card">
 <b>${esc(x[2])}</b> - Class ${esc(x[1])}<br><span class="small">${esc(x[0])}</span><br>
-<button class="btn" onclick="viewReport(${i})">👁️ Dekho / Print Karo</button></div>`).join(''):'<div class="card">Hale koi report card save nahi hoya</div>');
+<button class="btn" onclick="viewReport(${i})">👁️ Dekho / Print Karo</button>
+${['principal','admin'].includes(CUR.role)?`<button class="btn btn2" onclick="delRow('ReportCards',${i})">🗑️ Report Card Delete Karo</button>`:''}</div>`).join(''):'<div class="card">Hale koi report card save nahi hoya</div>');
 return h;}
 function rcCalc(){let maxAll=RC_COL.map((c,i)=>+document.getElementById('rcMax'+i).value||0);
 let max=maxAll[3]+maxAll[4]+maxAll[5];let obt=0;
@@ -333,6 +363,8 @@ let w=window.open('','_blank');w.document.write(`<html><head><title>Report Card<
 function renderDash(){dashTitle.innerText=CUR.name+' Dashboard';dashBack.style.display=CUR.role=='admin'?'inline-block':'none';
 let hw=DATA.Homework||[],rep=DATA.Replies||[],adm=DATA.Admissions||[],jobs=DATA.Jobs||[],fees=DATA.Fees||[],fn=DATA.FeeNotice||[];
 let canDel=['principal','vice','admin'].includes(CUR.role);let h='';
+h+=passwordSection();
+if(['principal','admin'].includes(CUR.role))h+=leftSection();
 if(['teacher','vice','principal'].includes(CUR.role))h+=`<h3>📍 Meri Attendance (Sirf School Vich)</h3>
 <button class="btn" onclick="staffAtt('Arrival')">🟢 Arrival Lagao</button><button class="btn btn2" onclick="staffAtt('Departure')">🔴 Departure Bharo</button>`;
 if(['admin','principal','vice'].includes(CUR.role))h+=attSection()+teacherAlert();
@@ -344,7 +376,7 @@ if(CUR.role=='accountant')h+=absentSection();
 if(['accountant','admin'].includes(CUR.role))h+=feeUpdateSection();
 if(CUR.role=='admin'){h+=picSection();h+=noticeAdmin();
  h+=`<div class="card green">📍 School Location: ${SCHOOL.lat}, ${SCHOOL.lng} (${SCHOOL.rad}m)</div>`;
- h+=`<h3>🗂️ Sab De Panel</h3>`+['principal','vice','teacher','student','accountant'].map(r=>{let l=users().filter(u=>u[0]==r);
+ h+=`<h3>🗂️ Sab De Panel (Updated Password Etho Dikhega)</h3>`+['principal','vice','teacher','student','accountant'].map(r=>{let l=users().filter(u=>u[0]==r);
  return `<div class="card"><b>${r.toUpperCase()} (${l.length})</b><br>`+l.map(u=>`${esc(u[3])} | ${esc(u[1])} | PW: ${esc(u[2])} ${u[4]?'| '+esc(u[4]):''}`).join('<br>')+'</div>';}).join('');
  h+=`<h3>➕ Nava User</h3><select id="nuRole"><option>teacher</option><option>student</option><option>principal</option><option>vice</option><option>accountant</option><option>admin</option></select>
  <input id="nuId" placeholder="ID"><input id="nuPw" placeholder="Password"><input id="nuName" placeholder="Naam">
@@ -354,7 +386,8 @@ if(CUR.role=='admin'){h+=picSection();h+=noticeAdmin();
  h+=`<h3>🖼️ Picture / Social</h3><input id="setPic" placeholder="Picture link"><button class="btn" onclick="saveSetting('picture','setPic')">Picture Add</button>
  <input id="setSoc" placeholder="Social link"><button class="btn" onclick="saveSetting('social','setSoc')">Social Update</button>`;
  h+=`<h3>🗑️ Deleted History</h3>`+((DATA.Deleted||[]).slice().reverse().map(x=>`<div class="card">${esc(x[1])} ne ${esc(x[2])} delete kitta</div>`).join('')||'Koi nahi');}
-if(['principal','vice'].includes(CUR.role)){h+=allotSection();
+if(CUR.role=='vice')h+=allotSection();
+if(['principal','vice'].includes(CUR.role)){
  h+=`<h3>📚 Homework Check</h3><select id="chkCls">${CLASSES.map(c=>`<option ${window._chk==c?'selected':''}>${c}</option>`).join('')}</select>
  <button class="btn" onclick="window._chk=chkCls.value;renderDash()">Check Karo</button>`;
  let th=hw.filter(x=>x[3]==(window._chk||'LKG')&&isToday(x[0]));
@@ -401,7 +434,7 @@ if(['admin','principal'].includes(CUR.role))
  `<h3>💼 Job Applications (${jobs.length})</h3>`+(jobs.length?jobs.slice().reverse().map(j=>`<div class="card"><b>${esc(j[1])}</b> - ${esc(j[3])} - ${esc(j[2])}<br>${esc(j[4]||'')}<br>${j[5]&&String(j[5]).startsWith('http')?`<a href="${j[5]}" target="_blank">📄 Resume Dekho</a>`:esc(j[5]||'')}</div>`).join(''):'Koi nahi');
 dashBody.innerHTML=h;}
 async function delRow(t,i){if(!confirm('Delete?'))return;send({action:'deleteRow',type:t,row:i,by:CUR.name});}
-function addUser(){add('Users',[nuRole.value,nuId.value.toLowerCase(),nuPw.value,nuName.value,nuCls.value,nuSub.value,nuInc.value]);}
+function addUser(){add('Users',[nuRole.value,nuId.value.toLowerCase(),nuPw.value,nuName.value,nuCls.value,nuSub.value,nuInc.value,'']);}
 function saveSetting(k,id){add('Settings',[k,document.getElementById(id).value]);}
 function postHomework(){if(!hwText.value)return alert('Homework likho');add('Homework',[new Date().toISOString(),CUR.name,hwSub.value,hwCls.value,hwText.value]);hwText.value='';}
 function postReply(){let d=document.querySelector('input[name=done]:checked');if(!d)return alert('Done / Not Done select karo');
@@ -419,9 +452,8 @@ async function installApp(){if(deferred)deferred.prompt();else alert('Chrome men
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 loadAll();
 const APP=new URLSearchParams(location.search).get('app');
-if(APP){document.querySelectorAll('[data-apps]').forEach(b=>{if(!b.dataset.apps.split(',').includes(APP)){b.style.display='none';
-if(b.nextElementSibling)b.nextElementSibling.style.display='none';}});
-if(APP=='teacher'){go('loginPage');setRole('teacher');}
-if(APP=='student'){go('loginPage');setRole('student');}
-if(APP=='office'){go('loginPage');setRole('principal');}}
+if(APP=='student'||APP=='teacher'){go('loginPage');setRole(APP);}
+if(APP=='office'){document.querySelectorAll('[data-apps]').forEach(b=>{
+if(b.dataset.apps!='office'){b.style.display='none';
+if(b.nextElementSibling)b.nextElementSibling.style.display='none';}});}
 </script></body></html>
