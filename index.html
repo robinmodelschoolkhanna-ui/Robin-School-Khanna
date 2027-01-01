@@ -1,58 +1,215 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robin Model High School Khanna</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b2a5b"><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f4f6fb}header{background:#0b2a5b;color:#fff;padding:14px;text-align:center}.btn{background:#ffc107;border:none;padding:12px 18px;border-radius:30px;font-weight:800;margin:5px;cursor:pointer;width:90%;max-width:320px}.btn2{background:#0b2a5b;color:#fff}.box{background:#fff;margin:14px;padding:16px;border-radius:12px}input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}.page{display:none}.page.show{display:block}.card{border:1px solid #eee;padding:10px;border-radius:10px;margin:8px 0;background:#f9faff}.small{font-size:13px;color:#555}</style></head><body>
-<header><h1>ROBIN MODEL HIGH SCHOOL<br><span style="color:#ffc107">KHANNA</span></h1><small>ESTD. 1972 • PSEB Mohali • Pre Nursery to 10th</small><div id="who" style="margin-top:6px;font-size:13px"></div></header>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robin Model High School Khanna</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b2a5b">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f4f6fb}header{background:#0b2a5b;color:#fff;padding:14px;text-align:center}
+.btn{background:#ffc107;border:none;padding:12px 18px;border-radius:30px;font-weight:800;margin:5px;cursor:pointer;width:90%;max-width:340px}
+.btn2{background:#0b2a5b;color:#fff}.box{background:#fff;margin:14px;padding:16px;border-radius:12px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
+.page{display:none}.page.show{display:block}.card{border:1px solid #eee;padding:10px;border-radius:10px;margin:8px 0;background:#f9faff}
+.small{font-size:13px;color:#555}label{font-weight:bold}</style></head><body>
+<header><h1>ROBIN MODEL HIGH SCHOOL<br><span style="color:#ffc107">KHANNA</span></h1>
+<small>ESTD. 1972 • PSEB Mohali • Pre Nursery to 10th</small><div id="who"></div>
+<button id="installBtn" class="btn" style="display:none" onclick="installApp()">📲 Install App</button></header>
 <div style="background:#d60000;color:#fff;text-align:center;padding:12px;font-weight:800">🎉 No Admission Fee for First 51 Students! Session 2027-28</div>
 <div id="menu" style="text-align:center;padding:10px">
 <button class="btn" data-apps="student" onclick="go('admission')">📝 Apply For Admission</button><br>
 <button class="btn" data-apps="student" onclick="go('job')">💼 Job Application</button><br>
-<button class="btn" data-apps="office" onclick="go('principal')">👨‍💼 Principal Login</button><br>
-<button class="btn" data-apps="office" onclick="go('vice')">👨‍💼 Vice Principal Login</button><br>
-<button class="btn" data-apps="teacher" onclick="go('teacher')">👩‍🏫 Teacher Login</button><br>
-<button class="btn" data-apps="student" onclick="go('student')">🎓 Student Login</button><br>
-<button class="btn" data-apps="office" onclick="go('accountant')">🧾 Accountant Login</button><br>
-<button class="btn" data-apps="office" onclick="go('admin')">🔐 Admin Login</button><br>
-<button class="btn" onclick="go('home')">🏠 Home</button>
-</div>
-<div id="backBtn" style="text-align:center;display:none"><button class="btn btn2" onclick="go('home')">⬅️ Vaapis Home</button></div>
-<div id="home" class="page show"><div class="box"><h2>📢 Notice Board</h2><div id="noticeList">Loading...</div><h2>💰 Fee Notice</h2><p>Fee time te jama karvao. Jaankari layi office ch sampark karo.</p></div></div>
-<div id="admission" class="page"><div class="box"><h2>📝 Admission Form</h2><input id="aName" placeholder="Bache da Naam"><input id="aPhone" placeholder="Parent Phone"><select id="aClass"><option>Pre Nursery</option><option>1st</option><option>5th</option><option>10th</option></select><button class="btn" onclick="saveAdmission()">Submit Admission Form</button><div id="aMsg"></div></div></div>
-<div id="job" class="page"><div class="box"><h2>💼 Job Application</h2><input id="jName" placeholder="Apna Naam"><input id="jPhone" placeholder="Phone"><select id="jPost"><option>Teacher</option><option>Helper</option><option>Driver</option></select><textarea id="jExp" placeholder="Experience"></textarea><button class="btn" onclick="saveJob()">Submit Job Application</button><div id="jMsg"></div></div></div>
-<div id="principal" class="page"><div class="box"><h2>👨‍💼 Principal Login</h2><input id="pId" placeholder="Principal ID"><input id="pPw" type="password" placeholder="Password"><button class="btn" onclick="login('principal')">Login</button></div></div>
-<div id="vice" class="page"><div class="box"><h2>👨‍💼 Vice Principal Login</h2><input id="vId" placeholder="Vice Principal ID"><input id="vPw" type="password" placeholder="Password"><button class="btn" onclick="login('vice')">Login</button></div></div>
-<div id="teacher" class="page"><div class="box"><h2>👩‍🏫 Teacher Login</h2><input id="tId" placeholder="Teacher ID"><input id="tPw" type="password" placeholder="Password"><button class="btn" onclick="login('teacher')">Login</button></div></div>
-<div id="student" class="page"><div class="box"><h2>🎓 Student Login</h2><input id="sId" placeholder="Student ID"><input id="sPw" type="password" placeholder="Password"><button class="btn" onclick="login('student')">Login</button></div></div>
-<div id="accountant" class="page"><div class="box"><h2>🧾 Accountant Login</h2><input id="acId" placeholder="Accountant ID"><input id="acPw" type="password" placeholder="Password"><button class="btn" onclick="login('accountant')">Login</button></div></div>
-<div id="admin" class="page"><div class="box"><h2>🔐 Admin Login</h2><input id="adId" placeholder="Admin ID"><input id="adPw" type="password" placeholder="Password"><button class="btn" onclick="login('admin')">Login</button></div></div>
-<div id="dash" class="page"><div class="box"><h2 id="dashTitle">Dashboard</h2><div id="dashBody">Loading data from Sheet...</div><button class="btn" onclick="loadAll(true)">🔄 Refresh Data</button><button class="btn btn2" onclick="logout()">Logout</button></div></div>
+<button class="btn" data-apps="office" onclick="go('loginPage');setRole('principal')">👨‍💼 Principal Login</button><br>
+<button class="btn" data-apps="office" onclick="go('loginPage');setRole('vice')">👨‍💼 Vice Principal Login</button><br>
+<button class="btn" data-apps="teacher" onclick="go('loginPage');setRole('teacher')">👩‍🏫 Teacher Login</button><br>
+<button class="btn" data-apps="student" onclick="go('loginPage');setRole('student')">🎓 Student Login</button><br>
+<button class="btn" data-apps="office" onclick="go('loginPage');setRole('accountant')">🧾 Accountant / Clerk Login</button><br>
+<button class="btn" data-apps="office" onclick="go('loginPage');setRole('admin')">🔐 Admin Login</button><br>
+<button class="btn" onclick="go('home')">🏠 Home</button></div>
+<div id="backBtn" style="text-align:center;display:none"><button class="btn btn2" onclick="go(CUR?'dash':'home')">⬅️ Vaapis</button></div>
+
+<div id="home" class="page show"><div class="box"><div id="picBox"></div><h2>📢 Notice Board</h2><div id="noticeList">Loading...</div>
+<h2>💰 Fee Notice</h2><div id="feeHome">Fee time te jama karvao.</div><div id="socialBox"></div></div></div>
+
+<div id="admission" class="page"><div class="box"><h2>📝 Admission Form</h2><input id="aName" placeholder="Bache da Naam">
+<input id="aPhone" placeholder="Parent Phone"><select id="aClass"></select>
+<button class="btn" onclick="saveAdmission()">Submit</button><div id="aMsg"></div></div></div>
+
+<div id="job" class="page"><div class="box"><h2>💼 Job Application</h2><input id="jName" placeholder="Apna Naam">
+<input id="jPhone" placeholder="Phone"><select id="jPost"><option>Teacher</option><option>Helper</option><option>Driver</option><option>Clerk</option></select>
+<textarea id="jExp" placeholder="Experience"></textarea><button class="btn" onclick="saveJob()">Submit</button><div id="jMsg"></div></div></div>
+
+<div id="loginPage" class="page"><div class="box"><h2 id="loginTitle">Login</h2>
+<input id="lId" placeholder="ID"><input id="lPw" type="password" placeholder="Password">
+<button class="btn" onclick="login()">Login</button></div></div>
+
+<div id="dash" class="page"><div class="box"><h2 id="dashTitle"></h2><div id="dashBody">Loading...</div>
+<button class="btn" onclick="loadAll(true)">🔄 Refresh</button><button class="btn btn2" onclick="logout()">Logout</button></div></div>
 <div style="background:#0b2a5b;color:#fff;text-align:center;padding:16px">© 2026 Robin Model High School Khanna</div>
+
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxihzolcTDGs9U9eTIIe64gf6LEH4sKoo3I21BCVk-gnVIeXIEog4aIh3N7f_Dd4kCs5A/exec";
-let DATA={Homework:[],Replies:[],Admissions:[],Fees:[],Notices:[],Jobs:[]};let CUR=null;
-const USERS={principal:{id:'principal',pw:'1234',name:'Principal'},vice:{id:'vice',pw:'1234',name:'Vice Principal'},admin:{id:'admin',pw:'1234',name:'Admin'},teacher:{id:'teacher',pw:'1234',name:'Teacher'},student:{id:'student',pw:'1234',name:'Student'},accountant:{id:'accountant',pw:'1234',name:'Accountant'}};
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');document.getElementById('menu').style.display=(id=='home'?'block':'none');document.getElementById('backBtn').style.display=(id=='home'?'none':'block');window.scrollTo(0,0);}
-async function send(data){await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});}
-async function loadAll(refresh){try{let r=await fetch(SHEET_URL);DATA=await r.json();}catch(e){}renderHome();if(CUR)renderDash();if(refresh)alert('✅ Data Refresh Ho Gaya');}
-function renderHome(){let n=DATA.Notices||[];document.getElementById('noticeList').innerHTML=n.length?n.slice().reverse().map(x=>`<div class="card">${x[1]}<br><span class="small">${x[0]}</span></div>`).join(''):'<p>Admissions Open 2027-28 - Pre Nursery to 10th. No Admission Fee for First 51 Students.</p>';}
-function login(role){let map={principal:['pId','pPw'],vice:['vId','vPw'],teacher:['tId','tPw'],student:['sId','sPw'],accountant:['acId','acPw'],admin:['adId','adPw']};let id=document.getElementById(map[role][0]).value.trim().toLowerCase();let pw=document.getElementById(map[role][1]).value.trim();if(id===USERS[role].id&&pw===USERS[role].pw){CUR=role;document.getElementById('who').innerText='Logged in: '+USERS[role].name;go('dash');loadAll();}else alert('❌ Galat ID / Password. Test: '+USERS[role].id+' / 1234');}
-function logout(){CUR=null;document.getElementById('who').innerText='';go('home');}
-async function saveAdmission(){let n=document.getElementById('aName').value;if(!n)return alert('Naam likho');document.getElementById('aMsg').innerText='Bhej reha haan...';await send({type:'Admissions',name:n,phone:document.getElementById('aPhone').value,cls:document.getElementById('aClass').value});document.getElementById('aMsg').innerHTML='✅ Admission Sheet vich save ho gaya!';document.getElementById('aName').value='';document.getElementById('aPhone').value='';loadAll();}
-async function saveJob(){let n=document.getElementById('jName').value;if(!n)return alert('Naam likho');document.getElementById('jMsg').innerText='Bhej reha haan...';await send({type:'Jobs',name:n,phone:document.getElementById('jPhone').value,post:document.getElementById('jPost').value,exp:document.getElementById('jExp').value});document.getElementById('jMsg').innerHTML='✅ Job Application Sheet vich save ho gaya!';document.getElementById('jName').value='';document.getElementById('jPhone').value='';document.getElementById('jExp').value='';loadAll();}
-function renderDash(){let hw=DATA.Homework||[],rep=DATA.Replies||[],adm=DATA.Admissions||[],fees=DATA.Fees||[],jobs=DATA.Jobs||[];document.getElementById('dashTitle').innerText=USERS[CUR].name+' Dashboard';
-let hwHtml=hw.length?hw.slice().reverse().map(h=>`<div class="card"><b>${h[2]} - Class ${h[3]}</b><br>${h[4]}<br><span class="small">By ${h[1]} | ${h[0]}</span></div>`).join(''):'Koi homework nahi';
-let repHtml=rep.length?rep.slice().reverse().map(r=>`<div class="card">${r[1]}: ${r[2]}<br><span class="small">${r[0]}</span></div>`).join(''):'Koi reply nahi';
-let html='';
-if(CUR=='teacher'||CUR=='principal'||CUR=='vice')html+=`<h3>📚 Homework Pao</h3><input id="hwSub" placeholder="Subject"><input id="hwCls" placeholder="Class e.g. 5th"><textarea id="hwText" placeholder="Homework likho"></textarea><button class="btn" onclick="postHomework()">Post Homework</button>`;
-if(CUR=='student')html+=`<h3>✍️ Reply Karo</h3><input id="repText" placeholder="Apna jawab / naam likh ke bhejo"><button class="btn" onclick="postReply()">Send Reply</button>`;
-html+=`<h3>📚 Sab Homework (${hw.length})</h3>${hwHtml}<h3>💬 Student Replies (${rep.length})</h3>${repHtml}`;
-if(CUR=='vice')html+=`<h3>👨‍💼 Vice Principal Control</h3><p>Homework: ${hw.length} | Admissions: ${adm.length} | Replies: ${rep.length}</p>`;
-if(CUR=='accountant'||CUR=='principal'||CUR=='admin')html+=`<h3>🧾 Fee Entry</h3><input id="feeName" placeholder="Student Naam"><input id="feeCls" placeholder="Class"><input id="feeAmt" placeholder="Amount"><button class="btn" onclick="postFee()">Save Fee</button><h3>Fees (${fees.length})</h3>`+(fees.length?fees.slice().reverse().map(f=>`<div class="card">${f[1]} - Class ${f[2]} - Rs.${f[3]}</div>`).join(''):'Koi fee nahi');
-if(CUR=='admin'||CUR=='principal')html+=`<h3>📢 Notice Pao</h3><input id="ntText" placeholder="Notice likho"><button class="btn" onclick="postNotice()">Post Notice</button><h3>👥 Admissions (${adm.length})</h3>`+(adm.length?adm.slice().reverse().map(a=>`<div class="card">${a[1]} - ${a[3]} - ${a[2]}</div>`).join(''):'Koi nahi');
-if(CUR=='admin'||CUR=='principal')html+=`<h3>💼 Job Applications (${jobs.length})</h3>`+(jobs.length?jobs.slice().reverse().map(j=>`<div class="card">${j[1]} - ${j[3]} - ${j[2]}<br>${j[4]||''}</div>`).join(''):'Koi nahi');
-document.getElementById('dashBody').innerHTML=html;}
-async function postHomework(){let t=document.getElementById('hwText').value;if(!t)return alert('Homework likho');await send({type:'Homework',by:USERS[CUR].name,sub:document.getElementById('hwSub').value||'General',cls:document.getElementById('hwCls').value||'All',text:t});alert('✅ Homework Sheet vich save ho gaya!');loadAll();}
-async function postReply(){let t=document.getElementById('repText').value;if(!t)return alert('Reply likho');await send({type:'Replies',student:USERS[CUR].name,text:t});alert('✅ Reply bhej ditta!');loadAll();}
-async function postNotice(){await send({type:'Notices',text:document.getElementById('ntText').value});alert('✅ Notice Posted!');loadAll();}
-async function postFee(){await send({type:'Fees',name:document.getElementById('feeName').value,cls:document.getElementById('feeCls').value,amt:document.getElementById('feeAmt').value});alert('✅ Fee Saved!');loadAll();}
+const CLASSES=['Pre Nursery','Nursery','KG','1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'];
+const SUBJECTS=['Punjabi','Hindi','English','Maths','Science','Social Science','Computer','GK','Art','Physical Education'];
+let DATA={},CUR=null,ROLE='student';
+let DEF=[['principal','principal','1234','Principal','','',''],['vice','vice','1234','Vice Principal','','',''],
+['admin','admin','1234','Admin','','',''],['teacher','teacher','1234','Teacher','','Punjabi,Maths','5th'],
+['student','student','1234','Student','5th','',''],['accountant','accountant','1234','Accountant','','','']];
+document.getElementById('aClass').innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join('');
+function users(){let u=(DATA.Users||[]).filter(r=>r[0]);return u.length?u:DEF;}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');
+menu.style.display=id=='home'?'block':'none';backBtn.style.display=id=='home'?'none':'block';window.scrollTo(0,0);}
+function setRole(r){ROLE=r;loginTitle.innerText=r.toUpperCase()+' Login';}
+async function send(d){await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});}
+async function add(type,row){await send({type:type,row:row});}
+async function loadAll(r){try{let x=await fetch(SHEET_URL+'?t='+Date.now());DATA=await x.json();}catch(e){}renderHome();if(CUR)renderDash();if(r)alert('✅ Refresh Ho Gaya');}
+function esc(s){return String(s||'').replace(/</g,'&lt;');}
+function today(){return new Date().toISOString().slice(0,10);}
+function isToday(d){return String(d).slice(0,10)==today()||new Date(d).toDateString()==new Date().toDateString();}
+
+function renderHome(){let n=DATA.Notices||[];
+noticeList.innerHTML=n.length?n.slice().reverse().map(x=>`<div class="card">${esc(x[1])}<br><span class="small">${esc(x[0])}</span></div>`).join(''):'Admissions Open 2027-28';
+let st=DATA.Settings||[];let pic=st.filter(x=>x[0]=='picture').pop();let soc=st.filter(x=>x[0]=='social').pop();
+picBox.innerHTML=pic?`<img src="${pic[1]}" style="width:100%;border-radius:12px">`:'';
+socialBox.innerHTML=soc?`<p><a href="${soc[1]}" target="_blank">📱 Sadda Social Media</a></p>`:'';
+let fn=(DATA.FeeNotice||[]).filter(x=>x[5]=='Approved');
+feeHome.innerHTML=fn.length?fn.slice().reverse().map(x=>`<div class="card">Class ${esc(x[1])} ${esc(x[2])} - Rs.${esc(x[3])}<br>${esc(x[4])}</div>`).join(''):'Fee time te jama karvao.';}
+
+function login(){let id=lId.value.trim().toLowerCase(),pw=lPw.value.trim();
+let u=users().find(x=>x[0]==ROLE&&String(x[1]).toLowerCase()==id&&String(x[2])==pw);
+if(!u)return alert('❌ Galat ID / Password');
+CUR={role:u[0],id:u[1],pw:u[2],name:u[3],cls:u[4],subjects:u[5],incharge:u[6]};
+who.innerText='Logged in: '+CUR.name+' ('+CUR.role+')';go('dash');loadAll();}
+function logout(){CUR=null;who.innerText='';go('home');}
+
+async function saveAdmission(){if(!aName.value)return alert('Naam likho');aMsg.innerText='Bhej reha...';
+await add('Admissions',[new Date().toISOString(),aName.value,aPhone.value,aClass.value]);aMsg.innerHTML='✅ Save ho gaya';loadAll();}
+async function saveJob(){if(!jName.value)return alert('Naam likho');jMsg.innerText='Bhej reha...';
+await add('Jobs',[new Date().toISOString(),jName.value,jPhone.value,jPost.value,jExp.value]);jMsg.innerHTML='✅ Job Application bhej ditti';loadAll();}
+
+function attSummary(){let a=(DATA.Attendance||[]).filter(x=>isToday(x[0]));let stu=users().filter(u=>u[0]=='student');
+let h=`<h3>👥 Total Student Enrolled: ${stu.length}</h3>`;
+CLASSES.forEach(c=>{let s=stu.filter(u=>u[4]==c).length;if(!s)return;let r=a.filter(x=>x[1]==c);
+h+=`<div class="card">Class ${c}: Total ${s} | Present ${r.filter(x=>x[3]=='Present').length} | Absent ${r.filter(x=>x[3]=='Absent').length} | On Leave ${r.filter(x=>x[3]=='On Leave').length}</div>`;});return h;}
+
+function renderDash(){dashTitle.innerText=CUR.name+' Dashboard';
+let hw=DATA.Homework||[],rep=DATA.Replies||[],adm=DATA.Admissions||[],jobs=DATA.Jobs||[],fees=DATA.Fees||[],fn=DATA.FeeNotice||[];
+let canDel=['principal','vice','admin'].includes(CUR.role);let h='';
+
+if(['admin','principal','vice'].includes(CUR.role))h+=attSummary();
+
+if(CUR.role=='admin'){
+ h+=`<h3>🔐 Sab Users - Password Sirf Admin Nu</h3>`+users().map((u,i)=>`<div class="card"><b>${esc(u[3])}</b> (${esc(u[0])})<br>ID: ${esc(u[1])} | Password: <b>${esc(u[2])}</b><br>Class: ${esc(u[4])} | Subjects: ${esc(u[5])} | Incharge: ${esc(u[6])}
+ <input id="pw${i}" placeholder="Nava Password"><button class="btn" onclick="updatePw(${i})">Password Update</button></div>`).join('');
+ h+=`<h3>➕ Nava User Banao</h3><select id="nuRole"><option>teacher</option><option>student</option><option>principal</option><option>vice</option><option>accountant</option><option>admin</option></select>
+ <input id="nuId" placeholder="ID"><input id="nuPw" placeholder="Password"><input id="nuName" placeholder="Naam">
+ <select id="nuCls"><option value="">Class (Student layi)</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
+ <input id="nuSub" placeholder="Subjects comma naal: Maths,Punjabi"><input id="nuInc" placeholder="Incharge Class e.g. 5th">
+ <button class="btn" onclick="addUser()">User Add Karo</button>`;
+ h+=`<h3>🖼️ Picture / Social Media</h3><input id="setPic" placeholder="Picture da link"><button class="btn" onclick="saveSetting('picture','setPic')">Picture Add</button>
+ <input id="setSoc" placeholder="Facebook/Instagram link"><button class="btn" onclick="saveSetting('social','setSoc')">Social Media Update</button>`;
+ h+=`<h3>🗑️ Deleted History</h3>`+((DATA.Deleted||[]).slice().reverse().map(x=>`<div class="card">${esc(x[0])} | ${esc(x[1])} ne ${esc(x[2])} delete kitta<br><span class="small">${esc(x[3])}</span></div>`).join('')||'Koi nahi');
+}
+
+if(['principal','vice'].includes(CUR.role)){
+ h+=`<h3>🎯 Teacher Nu Subject / Incharge Allot Karo</h3>`+users().map((u,i)=>u[0]=='teacher'?`<div class="card"><b>${esc(u[3])}</b>
+ <input id="sub${i}" value="${esc(u[5])}" placeholder="Subjects: Maths,Punjabi"><input id="inc${i}" value="${esc(u[6])}" placeholder="Incharge Class">
+ <button class="btn" onclick="allot(${i})">Allot Karo</button></div>`:'').join('');
+ h+=`<h3>📚 Class Da Homework Check</h3><select id="chkCls" onchange="renderDash()">${CLASSES.map(c=>`<option ${window._chk==c?'selected':''}>${c}</option>`).join('')}</select>
+ <button class="btn" onclick="window._chk=document.getElementById('chkCls').value;renderDash()">Check Karo</button>`;
+ let c=window._chk||'5th';let th=hw.filter(x=>x[3]==c&&isToday(x[0]));
+ h+=SUBJECTS.map(s=>{let f=th.find(x=>x[2]==s);return `<div class="card">${s}: ${f?'✅ '+esc(f[1])+' ne ditta':'❌ Nahi ditta'}</div>`;}).join('');
+}
+
+if(CUR.role=='principal'){
+ h+=`<h3>✏️ Attendance Correct Karo</h3>`+(DATA.Attendance||[]).map((x,i)=>isToday(x[0])?`<div class="card">${esc(x[1])} - ${esc(x[2])} - ${esc(x[3])}
+ <select id="att${i}"><option>Present</option><option>Absent</option><option>On Leave</option></select>
+ <button class="btn" onclick="fixAtt(${i})">Update</button></div>`:'').join('');
+}
+
+if(['teacher','principal','vice','admin'].includes(CUR.role)){
+ let subs=CUR.role=='teacher'&&CUR.subjects?String(CUR.subjects).split(','):SUBJECTS;
+ h+=`<h3>📚 Homework Pao</h3><select id="hwCls">${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
+ <select id="hwSub">${subs.map(s=>`<option>${s.trim()}</option>`).join('')}</select>
+ <textarea id="hwText" placeholder="Homework likho"></textarea><button class="btn" onclick="postHomework()">Post Homework</button>
+ <h3>📅 Date-wise History</h3><input type="date" id="hwDate" value="${today()}"><button class="btn" onclick="window._hd=hwDate.value;renderDash()">History Dekho</button>`;
+}
+
+if(CUR.role=='teacher'){
+ let stu=users().filter(u=>u[0]=='student'&&u[4]==CUR.incharge);
+ h+=`<h3>✅ Attendance - Sirf Tuhadi Class: ${esc(CUR.incharge)||'Allot nahi hoyi'}</h3>`+
+ (stu.length?stu.map((s,i)=>`<div class="card">${esc(s[3])} (${esc(s[1])})<select id="st${i}"><option>Present</option><option>Absent</option><option>On Leave</option></select></div>`).join('')+
+ `<button class="btn" onclick="saveAtt()">Attendance Save Karo</button>`:'Is class vich koi student user nahi banaya gaya');
+}
+
+if(CUR.role=='student'){
+ let my=hw.filter(x=>x[3]==CUR.cls);
+ h+=`<h3>📚 Meri Class (${esc(CUR.cls)}) Da Homework</h3>`+(my.length?my.slice().reverse().map(x=>`<div class="card"><b>${esc(x[2])}</b><br>${esc(x[4])}<br><span class="small">${esc(x[1])} | ${esc(x[0])}</span></div>`).join(''):'Koi homework nahi');
+ h+=`<h3>✍️ Remarks - Ik select karna lazmi hai</h3>
+ <label><input type="radio" name="done" value="Done" style="width:auto"> ✅ Done</label><br>
+ <label><input type="radio" name="done" value="Not Done" style="width:auto"> ❌ Not Done</label>
+ <input id="repText" placeholder="Reply likho"><button class="btn" onclick="postReply()">Send Reply</button>`;
+ let myFee=fn.filter(x=>x[5]=='Approved'&&(x[1]==CUR.cls||x[2]==CUR.id||x[2]==CUR.name));
+ h+=`<h3>💰 Mera Fee Notice</h3>`+(myFee.map(x=>`<div class="card">Rs.${esc(x[3])} - ${esc(x[4])}</div>`).join('')||'Koi nahi');
+}
+
+if(CUR.role!='student'){
+ let list=hw.map((x,i)=>({x,i})).filter(o=>!window._hd||String(o.x[0]).slice(0,10)==window._hd);
+ h+=`<h3>📚 Homework (${list.length})</h3>`+list.slice().reverse().map(o=>`<div class="card"><b>${esc(o.x[2])} - Class ${esc(o.x[3])}</b><br>${esc(o.x[4])}<br><span class="small">By ${esc(o.x[1])} | ${esc(o.x[0])}</span>
+ ${CUR.role=='admin'?`<button class="btn" onclick="delRow('Homework',${o.i})">🗑️ Delete</button>`:''}</div>`).join('');
+ h+=`<h3>💬 Student Replies (${rep.length})</h3>`+rep.map((x,i)=>({x,i})).slice().reverse().map(o=>`<div class="card">${esc(o.x[1])}: ${esc(o.x[2])} <b>${esc(o.x[3]||'')}</b><br><span class="small">${esc(o.x[0])}</span>
+ ${canDel?`<button class="btn" onclick="delRow('Replies',${o.i})">🗑️ Delete</button>`:''}</div>`).join('');
+}
+
+if(CUR.role=='accountant'){
+ h+=`<h3>🧾 Fee Notice Banao (Vice > Principal Approval)</h3><select id="fnCls">${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
+ <input id="fnStu" placeholder="Student ID/Naam (Class layi khali chhaddo)"><input id="fnAmt" placeholder="Amount">
+ <textarea id="fnText" placeholder="Fee notice likho"></textarea><button class="btn" onclick="postFeeNotice()">Approval Layi Bhejo</button>`;
+}
+if(['vice','principal','admin','accountant'].includes(CUR.role)){
+ h+=`<h3>💰 Fee Notices</h3>`+fn.map((x,i)=>`<div class="card">Class ${esc(x[1])} ${esc(x[2])} Rs.${esc(x[3])}<br>${esc(x[4])}<br>Status: <b>${esc(x[5])}</b>
+ ${CUR.role=='vice'&&x[5]=='PendingVice'?`<button class="btn" onclick="feeStatus(${i},'PendingPrincipal')">✅ Vice Approve</button>`:''}
+ ${CUR.role=='principal'&&x[5]=='PendingPrincipal'?`<button class="btn" onclick="feeStatus(${i},'Approved')">✅ Principal Approve</button>`:''}</div>`).join('');
+}
+if(['accountant','principal','admin'].includes(CUR.role)){
+ h+=`<h3>🧾 Fee Entry</h3><input id="feeName" placeholder="Student Naam"><input id="feeCls" placeholder="Class"><input id="feeAmt" placeholder="Amount">
+ <button class="btn" onclick="postFee()">Save Fee</button>`+fees.slice().reverse().map(f=>`<div class="card">${esc(f[1])} - ${esc(f[2])} - Rs.${esc(f[3])}</div>`).join('');
+}
+if(['admin','principal'].includes(CUR.role)){
+ h+=`<h3>📢 Notice Pao</h3><input id="ntText" placeholder="Notice"><button class="btn" onclick="postNotice()">Post Notice</button>
+ <h3>👥 Admissions (${adm.length})</h3>`+adm.slice().reverse().map(a=>`<div class="card">${esc(a[1])} - ${esc(a[3])} - ${esc(a[2])}</div>`).join('')+
+ `<h3>💼 Job Applications (${jobs.length})</h3>`+(jobs.length?jobs.slice().reverse().map(j=>`<div class="card"><b>${esc(j[1])}</b> - ${esc(j[3])} - ${esc(j[2])}<br>${esc(j[4]||'')}<br><span class="small">${esc(j[0])}</span></div>`).join(''):'Koi nahi');
+}
+dashBody.innerHTML=h;}
+
+async function delRow(type,i){if(!confirm('Delete karna hai?'))return;await send({action:'deleteRow',type:type,row:i,by:CUR.name});alert('✅ Delete ho gaya');loadAll();}
+async function updatePw(i){let v=document.getElementById('pw'+i).value;if(!v)return alert('Nava password likho');
+let u=users()[i].slice();u[2]=v;
+if((DATA.Users||[]).length)await send({action:'updateRow',type:'Users',row:i,values:u});
+else{for(let x of DEF)await add('Users',x==users()[i]?u:x);}
+alert('✅ Password update ho gaya');loadAll();}
+async function addUser(){await add('Users',[nuRole.value,nuId.value.toLowerCase(),nuPw.value,nuName.value,nuCls.value,nuSub.value,nuInc.value]);alert('✅ User ban gaya');loadAll();}
+async function allot(i){let u=users()[i].slice();u[5]=document.getElementById('sub'+i).value;u[6]=document.getElementById('inc'+i).value;
+await send({action:'updateRow',type:'Users',row:i,values:u});alert('✅ Allot ho gaya');loadAll();}
+async function fixAtt(i){await send({action:'updateCell',type:'Attendance',row:i,col:3,value:document.getElementById('att'+i).value});alert('✅ Attendance update');loadAll();}
+async function saveSetting(k,id){await add('Settings',[k,document.getElementById(id).value]);alert('✅ Update ho gaya');loadAll();}
+async function postHomework(){if(!hwText.value)return alert('Homework likho');
+await add('Homework',[new Date().toISOString(),CUR.name,hwSub.value,hwCls.value,hwText.value]);alert('✅ Homework save');loadAll();}
+async function postReply(){let d=document.querySelector('input[name=done]:checked');
+if(!d)return alert('⚠️ Pehla Done ya Not Done select karo, eh lazmi hai');
+await add('Replies',[new Date().toISOString(),CUR.name,repText.value,d.value,CUR.cls]);alert('✅ Reply bhej ditta');loadAll();}
+async function saveAtt(){let stu=users().filter(u=>u[0]=='student'&&u[4]==CUR.incharge);
+for(let i=0;i<stu.length;i++)await add('Attendance',[new Date().toISOString(),CUR.incharge,stu[i][3],document.getElementById('st'+i).value,CUR.name]);
+alert('✅ Attendance save ho gayi');loadAll();}
+async function postFeeNotice(){await add('FeeNotice',[new Date().toISOString(),fnCls.value,fnStu.value,fnAmt.value,fnText.value,'PendingVice',CUR.name]);
+alert('✅ Vice Principal kol approval layi bhej ditta');loadAll();}
+async function feeStatus(i,s){await send({action:'updateCell',type:'FeeNotice',row:i,col:5,value:s});alert('✅ '+s);loadAll();}
+async function postNotice(){await add('Notices',[new Date().toISOString(),ntText.value]);alert('✅ Notice posted');loadAll();}
+async function postFee(){await add('Fees',[new Date().toISOString(),feeName.value,feeCls.value,feeAmt.value]);alert('✅ Fee saved');loadAll();}
+
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;installBtn.style.display='inline-block';});
+async function installApp(){if(deferred){deferred.prompt();}else alert('Chrome menu ⋮ > Install app / Add to Home Screen');}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 loadAll();
 const APP=new URLSearchParams(location.search).get('app');
-if(APP){document.querySelectorAll('[data-apps]').forEach(b=>{if(!b.getAttribute('data-apps').split(',').includes(APP)){b.style.display='none';if(b.nextElementSibling&&b.nextElementSibling.tagName==='BR')b.nextElementSibling.style.display='none';}});if(APP==='teacher')go('teacher');if(APP==='office')go('principal');if(APP==='student')go('student');}
+if(APP){document.querySelectorAll('[data-apps]').forEach(b=>{if(!b.dataset.apps.split(',').includes(APP)){b.style.display='none';
+if(b.nextElementSibling)b.nextElementSibling.style.display='none';}});
+if(APP=='teacher'){go('loginPage');setRole('teacher');}
+if(APP=='student'){go('loginPage');setRole('student');}
+if(APP=='office'){go('loginPage');setRole('principal');}}
 </script></body></html>
