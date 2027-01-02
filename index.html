@@ -336,6 +336,105 @@ let u=rawUsers().find(x=>String(x[1]).toLowerCase()==String(id).toLowerCase());i
 if(isLeft&&!confirm(u[3]+' nu Left karna hai? Oh login nahi kar sakega'))return;
 u=u.slice();while(u.length<8)u.push('');u[7]=isLeft?'Left':'';
 await upsertUser(u);toast(isLeft?'🚪 '+u[3]+' Left ho gaya':'✅ '+u[3]+' vaapis aa gaya');}
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function appointSection(){let teachers=users().filter(u=>u[0]=='teacher');
+let tid=window._apT||(teachers[0]?teachers[0][1]:'');
+let t=teachers.find(u=>String(u[1])==String(tid))||teachers[0]||[];
+let cls=window._apCls||'LKG';
+return `<h3>👩‍🏫 Teacher Appoint Karo (Nava Teacher)</h3>
+<input id="apName" placeholder="Teacher da Naam"><input id="apId" placeholder="Teacher ID (login layi)">
+<input id="apPw" placeholder="Password"><button class="btn" onclick="addTeacher()">✅ Teacher Appoint Karo</button>
+<h3>🎯 Subject Allot / Update Karo</h3>
+<label><b>1. Select Teacher</b></label>
+<select id="apTeacher" onchange="window._apT=this.value;renderDash()">
+${teachers.map(u=>`<option value="${esc(u[1])}" ${String(t[1])==String(u[1])?'selected':''}>${esc(u[3])}</option>`).join('')}</select>
+<div class="card">Hun allot: ${esc(t[5])||'Kuch nahi'}<br>Incharge: ${esc(t[6])||'-'}</div>
+<label><b>2. Choose Class</b></label>
+<select id="apCls" onchange="window._apCls=this.value;renderDash()">
+${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
+<label><b>3. Choose Subjects (Class ${cls})</b></label>
+${SUBJECTS.map(s=>`<label style="display:block"><input type="checkbox" class="apSub" value="${s}" style="width:auto" ${String(t[5]||'').includes(cls+':'+s)?'checked':''}> ${s}</label>`).join('')}
+<label><b>4. Choose Inchargeship Class</b></label>
+<select id="apInc"><option value="">Koi Nahi</option>
+${CLASSES.map(c=>`<option ${t[6]==c?'selected':''}>${c}</option>`).join('')}</select>
+<button class="btn" onclick="saveAppoint('${esc(t[1]||'')}','${cls}')">✅ Allot / Update Karo</button>`;}
+function addTeacher(){if(!apName.value||!apId.value)return alert('Naam te ID likho');
+add('Users',['teacher',apId.value.toLowerCase(),apPw.value||'1234',apName.value,'','','','']);
+toast('✅ '+apName.value+' Teacher Appoint Ho Gaya');}
+async function saveAppoint(id,cls){let u=users().find(x=>String(x[1])==String(id));if(!u)return alert('Teacher select karo');
+u=u.slice();while(u.length<8)u.push('');
+let old=String(u[5]||'').split(',').map(s=>s.trim()).filter(s=>s&&!s.startsWith(cls+':'));
+let nw=[...document.querySelectorAll('.apSub:checked')].map(x=>cls+':'+x.value);
+u[5]=old.concat(nw).join(',');u[6]=apInc.value;
+await upsertUser(u);toast('✅ '+u[3]+' da allot update ho gaya');}
+function ttTeachers(cls,sub){let l=users().filter(u=>u[0]=='teacher'&&String(u[5]||'').includes(cls+':'+sub));
+return l.length?l:users().filter(u=>u[0]=='teacher');}
+function timetableSection(){let day=window._ttDay||'Monday',cls=window._ttCls||'LKG',sub=window._ttSub||'Punjabi';
+let list=(DATA.Timetable||[]).map((x,i)=>({x,i})).filter(o=>o.x[1]==day&&o.x[2]==cls)
+.sort((a,b)=>a.x[3]-b.x[3]);
+return `<h3>🕐 Time Table Bnao / Update Karo</h3>
+<label><b>Day</b></label><select id="ttDay" onchange="window._ttDay=this.value;renderDash()">
+${DAYS.map(d=>`<option ${day==d?'selected':''}>${d}</option>`).join('')}</select>
+<label><b>Class</b></label><select id="ttCls" onchange="window._ttCls=this.value;renderDash()">
+${CLASSES.map(c=>`<option ${cls==c?'selected':''}>${c}</option>`).join('')}</select>
+<label><b>Period</b></label><select id="ttPeriod">${[1,2,3,4,5,6,7,8].map(p=>`<option>${p}</option>`).join('')}</select>
+<label><b>Subject</b></label><select id="ttSub" onchange="window._ttSub=this.value;renderDash()">
+${SUBJECTS.map(s=>`<option ${sub==s?'selected':''}>${s}</option>`).join('')}</select>
+<label><b>Teacher (Alloted Teacher Pehla Dikhega)</b></label>
+<select id="ttTeacher">${ttTeachers(cls,sub).map(u=>`<option>${esc(u[3])}</option>`).join('')}</select>
+<button class="btn" onclick="saveTimetable('${day}','${cls}')">✅ Period Save / Update Karo</button>
+<h3>🕐 ${day} - Class ${cls} Time Table</h3>`+(list.length?list.map(o=>`<div class="card">
+<b>Period ${esc(o.x[3])}: ${esc(o.x[4])}</b> - ${esc(o.x[5])}
+<button class="btn btn2" onclick="delRow('Timetable',${o.i})">🗑️ Delete</button></div>`).join(''):'Koi period nahi banya');}
+function saveTimetable(day,cls){let row=[new Date().toISOString(),day,cls,ttPeriod.value,ttSub.value,ttTeacher.value];
+let i=(DATA.Timetable||[]).findIndex(x=>x[1]==day&&x[2]==cls&&String(x[3])==String(ttPeriod.value));
+if(i>=0)send({action:'updateRow',type:'Timetable',row:i,values:row});else add('Timetable',row);
+toast('✅ Period '+ttPeriod.value+' save ho gaya');}
+function myTimetableSection(){let all=String(CUR.subjects||'');
+let mine=(DATA.Timetable||[]).filter(x=>x[5]==CUR.name&&(all.includes(x[2]+':'+x[4])||all.includes(x[4])));
+let adj=(DATA.Adjustments||[]).filter(x=>sameDate(x[0],today())&&x[5]==CUR.name);
+let h=`<h3>🕐 Mera Alloted Time Table</h3><p class="small">Sirf tuhade alloted subjects de periods dikh rahe ne.</p>`;
+DAYS.forEach(d=>{let l=mine.filter(x=>x[1]==d).sort((a,b)=>a[3]-b[3]);if(!l.length)return;
+h+=`<div class="card green"><b>${d}</b><br>${l.map(x=>`Period ${esc(x[3])}: Class ${esc(x[2])} - ${esc(x[4])}`).join('<br>')}</div>`;});
+if(!mine.length)h+='<div class="card red">Tuhada koi period allot nahi hoya</div>';
+h+=`<h3>🔁 Ajj Di Adjustment (Substitute Period)</h3>`+(adj.length?adj.map(x=>
+`<div class="card"><b>Period ${esc(x[2])}: Class ${esc(x[1])} - ${esc(x[3])}</b><br>${esc(x[4])} di jagah tusi jaana hai</div>`).join('')
+:'<div class="card green">Ajj koi adjustment period nahi</div>');
+return h;}
+function adjustmentSection(){let date=window._adjDate||today();
+let day=DAYS[new Date(date+'T00:00:00').getDay()-1]||'Sunday';
+let leave=window._leaveTeachers||[];
+let periods=(DATA.Timetable||[]).filter(x=>x[1]==day&&leave.includes(x[5]))
+.sort((a,b)=>a[3]-b[3]);
+let saved=(DATA.Adjustments||[]).map((x,i)=>({x,i})).filter(o=>sameDate(o.x[0],date));
+let free=users().filter(u=>u[0]=='teacher'&&!leave.includes(u[3]));
+let h=`<h3>🔁 Teachers On Leave Di Adjustment</h3>
+<label><b>Date</b></label><input type="date" id="adjDate" value="${date}"
+onchange="window._adjDate=this.value;renderDash()">
+<p><b>Day: ${day}</b></p><label><b>1. Choose Teachers On Leave</b></label>
+${users().filter(u=>u[0]=='teacher').map(u=>`<label style="display:block">
+<input type="checkbox" class="leaveT" value="${esc(u[3])}" style="width:auto" ${leave.includes(u[3])?'checked':''}> ${esc(u[3])}</label>`).join('')}
+<button class="btn" onclick="window._leaveTeachers=[...document.querySelectorAll('.leaveT:checked')].map(x=>x.value);renderDash()">🔍 Adjustment Dekho</button>
+<h3>2. See / Update Adjustments (${day})</h3>`;
+h+=periods.length?periods.map((x,i)=>{let busy=(DATA.Timetable||[]).filter(y=>y[1]==day&&String(y[3])==String(x[3])).map(y=>y[5]);
+let opts=free.filter(u=>!busy.includes(u[3]));
+let cur=saved.find(o=>o.x[1]==x[2]&&String(o.x[2])==String(x[3]));
+return `<div class="card red"><b>Period ${esc(x[3])}: Class ${esc(x[2])} - ${esc(x[4])}</b><br>
+On Leave: ${esc(x[5])}<br><label><b>Substitute Teacher</b></label>
+<select id="adjSub${i}">${(opts.length?opts:free).map(u=>`<option ${cur&&cur.x[5]==u[3]?'selected':''}>${esc(u[3])}</option>`).join('')}</select>
+<button class="btn" onclick="saveAdjustment('${date}','${esc(x[2])}','${esc(x[3])}','${esc(x[4])}','${esc(x[5])}',${i})">✅ Adjustment Save / Update Karo</button></div>`;}).join('')
+:'<div class="card green">Teachers on leave choose karo, unhan de periods ethe aunge</div>';
+h+=`<h3>✅ Save Kiti Adjustments (${date})</h3>`+(saved.length?saved.map(o=>
+`<div class="card green"><b>Period ${esc(o.x[2])}: Class ${esc(o.x[1])} - ${esc(o.x[3])}</b><br>
+${esc(o.x[4])} di jagah: <b>${esc(o.x[5])}</b>
+<button class="btn btn2" onclick="delRow('Adjustments',${o.i})">🗑️ Delete</button></div>`).join(''):'Koi adjustment save nahi');
+return h;}
+function saveAdjustment(date,cls,period,sub,absent,i){
+let substitute=document.getElementById('adjSub'+i).value;
+let row=[date,cls,period,sub,absent,substitute,CUR.name];
+let ri=(DATA.Adjustments||[]).findIndex(x=>sameDate(x[0],date)&&x[1]==cls&&String(x[2])==String(period));
+if(ri>=0)send({action:'updateRow',type:'Adjustments',row:ri,values:row});else add('Adjustments',row);
+toast('✅ Adjustment save ho gayi: '+substitute);}
 const RC_SUB=['English','Punjabi','Hindi','Maths','Science/EVS','S.St.','Computer/AI','Phy. Edu','Art','G.K.','Agriculture','Rhymes/Oral Test'];
 const RC_COL=['FA 1','SA 1','FA 2','SA 2 Theory','Practical','CCE'];const RC_MAX=[50,100,50,80,10,10];
 const RC_SKILL=['Aesthetic skills','Creativity skills','Literary skills','Mathematical skills','Physical skills','Scientific skills','Social skills','Technical skills'];
@@ -427,6 +526,9 @@ if(['principal','vice'].includes(CUR.role))h+=feePendingSection();
 if(['admin','principal','vice'].includes(CUR.role))h+=teacherAlert();
 if(['principal','admin'].includes(CUR.role))h+=leftSection();
 if(['admin','principal'].includes(CUR.role))h+=staffSection();
+if(['principal','admin'].includes(CUR.role))h+=appointSection();
+if(['admin','principal','vice'].includes(CUR.role))h+=timetableSection();
+if(['vice','admin'].includes(CUR.role))h+=adjustmentSection();
 if(['principal','vice','admin'].includes(CUR.role))h+=rcSection();
 if(CUR.role=='vice')h+=viceAttSection();
 if(['principal','admin'].includes(CUR.role))h+=updateAttSection();
@@ -453,6 +555,7 @@ if(['teacher','principal','vice','admin'].includes(CUR.role)){
  <textarea id="hwText" placeholder="Homework likho"></textarea><button class="btn" onclick="postHomework()">Post Homework</button>
  <h3>📅 Homework History</h3><input type="date" id="hwDate" value="${window._hd||today()}">
  <button class="btn" onclick="window._hd=hwDate.value;renderDash()">History Dekho</button>`;}
+if(CUR.role=='teacher')h+=myTimetableSection();
 if(CUR.role=='teacher'){let cls=CUR.incharge||'LKG';let stu=users().filter(u=>u[0]=='student'&&u[4]==cls);
  h+=`<h3>✅ Students Attendance Lagao</h3><p><b>Meri Allotted Class: ${cls} - Kul Bache: ${stu.length}</b></p>`;
  h+=stu.length?attRows(cls,stu)+`<button class="btn" onclick="saveAtt('${cls}')">✅ Submit Attendance</button>`
