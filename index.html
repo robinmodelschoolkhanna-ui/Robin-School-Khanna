@@ -132,14 +132,37 @@ body:JSON.stringify({action:'resume',name:jName.value,phone:jPhone.value,post:jP
 toast('✅ Application + Resume Save Ho Gaya');};r.readAsDataURL(f);}
 function dist(a,b,c,d){let R=6371000,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;
 let h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function getSchool(){let r=(DATA.Settings||[]).filter(x=>x[0]=='schoolLocation').pop();
+try{if(r)return JSON.parse(r[1]);}catch(e){}return SCHOOL;}
 function staffAtt(kind){
 if((DATA.StaffAttendance||[]).some(x=>isToday(x[0])&&x[1]==CUR.name&&x[3]==kind))
 return alert('✅ Tuhadi '+kind+' attendance ajj pehla hi lag chuki hai, dubara nahi laggegi');
+let SC=getSchool();
 toast('📍 Location check ho rehi...');
-navigator.geolocation.getCurrentPosition(p=>{let d=Math.round(dist(p.coords.latitude,p.coords.longitude,SCHOOL.lat,SCHOOL.lng));
-if(d>SCHOOL.rad)return alert('❌ Tusi school to '+d+' meter door ho');
+navigator.geolocation.getCurrentPosition(p=>{let d=Math.round(dist(p.coords.latitude,p.coords.longitude,SC.lat,SC.lng));
+if(d>SC.rad)return alert('❌ Tusi school to '+d+' meter door ho');
 add('StaffAttendance',[new Date().toISOString(),CUR.name,CUR.role,kind,p.coords.latitude+','+p.coords.longitude,d+'m']);
 },()=>alert('❌ Location ON karo'),{enableHighAccuracy:true,timeout:10000});}
+function updateLocationSection(){let SC=getSchool();
+return `<h3>📍 Attendance Location Update Karo (Sirf Admin)</h3>
+<div class="card green"><b>Hun di Location:</b><br>Lat: ${SC.lat}<br>Lng: ${SC.lng}<br>Radius: ${SC.rad} meter</div>
+<label><b>Latitude</b></label><input id="locLat" type="number" step="any" value="${SC.lat}">
+<label><b>Longitude</b></label><input id="locLng" type="number" step="any" value="${SC.lng}">
+<label><b>Radius (meter)</b></label><input id="locRad" type="number" value="${SC.rad}">
+<button class="btn" onclick="useCurrentLocation()">📍 Meri Hun Di Location Lao</button>
+<button class="btn btn2" onclick="saveSchoolLocation()">✅ Location Update Karo</button>
+<p class="small">School de gate te khade ho ke <b>Meri Hun Di Location Lao</b> dabao, fer Update Karo. Radius 300 meter normal hai, je bade ground ch attendance lagani hai taan 500 kar deo.</p>`;}
+function useCurrentLocation(){toast('📍 Location lai reha...');
+navigator.geolocation.getCurrentPosition(p=>{
+locLat.value=p.coords.latitude.toFixed(6);locLng.value=p.coords.longitude.toFixed(6);
+toast('✅ Hun di location aa gayi, hun Update dabao');
+},()=>alert('❌ Location ON karo'),{enableHighAccuracy:true,timeout:10000});}
+async function saveSchoolLocation(){if(!locLat.value||!locLng.value)return alert('Latitude / Longitude likho');
+let v=JSON.stringify({lat:+locLat.value,lng:+locLng.value,rad:+locRad.value||300});
+let si=(DATA.Settings||[]).findIndex(x=>x[0]=='schoolLocation');
+if(si>=0)await send({action:'updateRow',type:'Settings',row:si,values:['schoolLocation',v]});
+else add('Settings',['schoolLocation',v]);
+toast('✅ School location update ho gayi');}
 function myAttSection(){return `<h3>📍 Attendance Arrival &amp; Departure (Sirf School Vich)</h3>
 <button class="btn" onclick="staffAtt('Arrival')">🟢 Arrival Lagao</button><button class="btn btn2" onclick="staffAtt('Departure')">🔴 Departure Bharo</button>`;}
 function attSection(){let d=window._ad||today(),c=window._ac||'All';
@@ -532,8 +555,9 @@ if(['vice','admin'].includes(CUR.role))h+=adjustmentSection();
 if(['principal','vice','admin'].includes(CUR.role))h+=rcSection();
 if(CUR.role=='vice')h+=viceAttSection();
 if(['principal','admin'].includes(CUR.role))h+=updateAttSection();
-if(CUR.role=='admin'){h+=websitePicSection();h+=picSection();h+=noticeAdmin();
- h+=`<div class="card green">📍 School Location: ${SCHOOL.lat}, ${SCHOOL.lng} (${SCHOOL.rad}m)</div>`;
+if(CUR.role=='admin'){h+=updateLocationSection();h+=websitePicSection();h+=picSection();h+=noticeAdmin();
+ let SC=getSchool();
+ h+=`<div class="card green">📍 School Location: ${SC.lat}, ${SC.lng} (${SC.rad}m)</div>`;
  h+=`<h3>🗂️ Sab De Panel (Updated Password Etho Dikhega)</h3>`+['principal','vice','teacher','student','accountant'].map(r=>{let l=users().filter(u=>u[0]==r);
  return `<div class="card"><b>${r.toUpperCase()} (${l.length})</b><br>`+l.map(u=>`${esc(u[3])} | ${esc(u[1])} | PW: ${esc(u[2])} ${u[4]?'| '+esc(u[4]):''}`).join('<br>')+'</div>';}).join('');
  h+=`<h3>➕ Nava User</h3><select id="nuRole"><option>teacher</option><option>student</option><option>principal</option><option>vice</option><option>accountant</option><option>admin</option></select>
